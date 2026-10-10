@@ -40,6 +40,7 @@ func _ready() -> void:
 		elif c.get("note", "") == "tunda":
 			list.add_child(Kit.label(Loc.main(Loc.T("  Skripsi berlanjut semester depan (T = tunda)", "  Thesis continues next semester (T = pending)")), 18, Kit.ORANGE))
 	_reveal(list, ips_box, ipk_box, ips, rep.ipk)
+	_bonus_offer(pg, "ad_khs_%d" % rep.sem)
 	var btns := Kit.hbox(10)
 	pg.footer.add_child(btns)
 	if s.sem <= 4:
@@ -56,6 +57,28 @@ func _ready() -> void:
 
 func on_back() -> bool:
 	return true
+
+
+## Opt-in rewarded offer, once per semester report: "celebration money" from home.
+func _bonus_offer(pg: Page, key: String) -> void:
+	var s: Dictionary = Game.s
+	if s.flags.get(key, false) or Ads.rewarded_left() <= 0:
+		return
+	var amt := Data.AD_KHS_BONUS
+	var b := Kit.button(Loc.T("Nonton iklan: uang syukuran dari rumah (+%d koin)" % amt, "Watch an ad: celebration money from home (+%d coins)" % amt), Kit.CYAN, Callable(), 22)
+	Kit.set_icon(b, "tv", 22)
+	Kit.on_tap(b, func():
+		Ads.show_rewarded("khs_bonus", func(ok: bool):
+			if not ok:
+				return
+			Game.s.coins += amt
+			Game.s.flags[key] = true
+			Game.touch()
+			Audio.play("coin", -4.0)
+			main.toast(Loc.T("+%d koin. \"Bangga sama kamu!\"" % amt, "+%d coins. \"We're proud of you!\"" % amt), Kit.GREEN)
+			if is_instance_valid(b):
+				b.queue_free()))
+	pg.footer.add_child(b)
 
 
 func _big_stat(name: String, value: String, color: Color) -> Control:

@@ -121,22 +121,22 @@ func _unit_tests() -> void:
 	# IAP: desktop/debug falls back to simulation; tokens and one-time products are honored once.
 	var saved_purchases: Dictionary = Meta.purchases.duplicate()
 	var saved_dia: int = Meta.diamonds
-	var saved_no_ads: bool = Meta.no_ads
+	var saved_owned: Dictionary = Meta.owned.duplicate()
 	_check(Iap.mode() == "simulated", "iap simulates without billing")
 	Meta.purchases = {}
-	Meta.no_ads = false
 	var got: Array = []
 	var on_buy := func(pid: String): got.append(pid)
 	Iap.purchased.connect(on_buy)
-	Iap.buy("no_ads")
-	Iap.buy("no_ads")
-	_check(got == ["no_ads"] and Meta.no_ads and not Iap.can_buy("no_ads"), "one-time product granted once")
+	Iap.buy("starter_maba")
+	Iap.buy("starter_maba")
+	_check(got == ["starter_maba"] and Meta.owns("top_hoodie_gold") and not Iap.can_buy("starter_maba"), "one-time product granted once")
 	var dia0: int = Meta.diamonds
 	Iap._grant("diamonds_60", "tok123")
 	Iap._grant("diamonds_60", "tok123")
 	_check(Meta.diamonds == dia0 + 60, "purchase token granted once")
 	_check(Iap.price_text("diamonds_60") == Data.IAP_PRODUCTS.diamonds_60.price, "reference price without Play")
 	_check(Ads.mode() == "house", "house ads without the AdMob plugin")
+	_check(not Ads.has_method("maybe_interstitial") and not Data.IAP_PRODUCTS.has("no_ads"), "rewarded-only ads")
 	var saved_tt: bool = Meta.settings.get("tiktok_claimed", false)
 	Meta.settings.erase("tiktok_claimed")
 	var tt0: int = Meta.diamonds
@@ -150,7 +150,7 @@ func _unit_tests() -> void:
 	Iap.purchased.disconnect(on_buy)
 	Meta.purchases = saved_purchases
 	Meta.diamonds = saved_dia
-	Meta.no_ads = saved_no_ads
+	Meta.owned = saved_owned
 	Meta.save_meta()
 	_check(Game.explore_reward("coin", "c1").get("coins", 0) == Data.EXPLORE_COIN, "coins respawn next week")
 	Game.s = {}

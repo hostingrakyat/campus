@@ -8,6 +8,30 @@ signal acted(item: Dictionary, result: Dictionary)
 
 const BOUNDS := Rect2(-16.6, -13.6, 33.2, 28.8)
 const RADIUS := 0.35
+## White football with 12 dark patches on the icosahedron directions (model space, so they roll along).
+const BALL_SHADER := """
+shader_type spatial;
+varying vec3 obj_n;
+void vertex() {
+	obj_n = NORMAL;
+}
+void fragment() {
+	const float P = 1.618;
+	const vec3 D[12] = vec3[12](vec3(0.0, 1.0, P), vec3(0.0, -1.0, P), vec3(0.0, 1.0, -P), vec3(0.0, -1.0, -P),
+		vec3(1.0, P, 0.0), vec3(-1.0, P, 0.0), vec3(1.0, -P, 0.0), vec3(-1.0, -P, 0.0),
+		vec3(P, 0.0, 1.0), vec3(-P, 0.0, 1.0), vec3(P, 0.0, -1.0), vec3(-P, 0.0, -1.0));
+	vec3 n = normalize(obj_n);
+	float m = 0.0;
+	for (int i = 0; i < 12; i++) {
+		m = max(m, dot(n, normalize(D[i])));
+	}
+	float patch = smoothstep(0.938, 0.946, m);
+	ALBEDO = mix(vec3(1.0), vec3(0.165, 0.133, 0.22), patch);
+	ROUGHNESS = 0.3;
+	RIM = 0.3;
+	RIM_TINT = 0.7;
+}
+"""
 const COIN_SPOTS := [
 	Vector3(-3.0, 0, 0.6), Vector3(1.6, 0, -3.2), Vector3(-8.2, 0, -2.4), Vector3(10.6, 0, -3.6),
 	Vector3(13.6, 0, 2.6), Vector3(12.6, 0, 9.6), Vector3(6.2, 0, 9.4), Vector3(-1.0, 0, 10.0),
@@ -430,9 +454,11 @@ func _build_ball() -> void:
 	_ball = Node3D.new()
 	_ball.position = Vector3(3.2, 0.22, 1.6)
 	add_child(_ball)
-	var b := Mat.add(_ball, Mat.sphere(0.22, 16), Mat.vinyl(Color.WHITE, 0.3), Vector3.ZERO)
-	for a in [Vector3(0, 0.2, 0.08), Vector3(0.17, -0.05, 0.1), Vector3(-0.15, -0.08, 0.12), Vector3(0.0, -0.1, -0.19), Vector3(0.12, 0.12, -0.13)]:
-		Mat.add(b, Mat.sphere(0.07, 8), Mat.vinyl(Color("2a2238"), 0.3), a)
+	# Patches are painted by the shader (one smooth sphere), so nothing sticks out of the ball.
+	var m := ShaderMaterial.new()
+	m.shader = Shader.new()
+	m.shader.code = BALL_SHADER
+	Mat.add(_ball, Mat.sphere(0.22, 32), m, Vector3.ZERO)
 
 
 func _build_cat() -> void:

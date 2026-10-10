@@ -32,13 +32,10 @@ static func run(main: Node, shot: String, out: String) -> void:
 	if shot == "cutscene" or shot.begins_with("cutscene_"):
 		await _cutscene_shot(main, shot.trim_prefix("cutscene_") if shot != "cutscene" else "read_doang", out)
 		return
-	if shot == "ad" or shot == "ad_inter":
+	if shot == "ad":
 		main.goto("title")
 		await main.get_tree().process_frame
-		if shot == "ad":
-			Ads.show_rewarded("shot", func(_ok: bool): pass)
-		else:
-			Ads._show_house(false, "shot", func(_ok: bool): pass)
+		Ads.show_rewarded("shot", func(_ok: bool): pass)
 		await _finish(main, out)
 		return
 	if shot.begins_with("mg_"):
@@ -64,7 +61,7 @@ static func run(main: Node, shot: String, out: String) -> void:
 			main.open_modal(ContentNote.new(main), false)
 		"create":
 			main.goto("create")
-		"ukt", "ukt_phk", "krs", "war", "week", "weekrun", "settings", "event", "picker", "shop", "shop_d", "wardrobe", "jobs", "academic", "khs", "ending_balance", "ending_padam", "ending_rawat", "ending_do", "gallery":
+		"ukt", "ukt_phk", "krs", "war", "week", "weekrun", "settings", "event", "picker", "shop", "shop_d", "shop_s", "tryon", "tryon_s", "wardrobe", "jobs", "academic", "khs", "ending_balance", "ending_padam", "ending_rawat", "ending_do", "gallery":
 			Game.new_run("Ayu", "IF", look)
 			Game.s.coins = 1850
 			Meta.diamonds = 125
@@ -130,6 +127,12 @@ static func run(main: Node, shot: String, out: String) -> void:
 								main.open_modal(ShopPopup.new(main, "style"))
 							"shop_d":
 								main.open_modal(ShopPopup.new(main, "diamond"))
+							"shop_s":
+								main.open_modal(ShopPopup.new(main, "snack"))
+							"tryon", "tryon_s":
+								var shop := ShopPopup.new(main, "style")
+								main.open_modal(shop)
+								main.open_modal(ItemPreview.new(main, "top_flanel" if shot == "tryon" else "es_kopi_aren", shop))
 							"wardrobe":
 								main.open_modal(WardrobePopup.new(main))
 							"jobs":
@@ -139,6 +142,8 @@ static func run(main: Node, shot: String, out: String) -> void:
 							"settings":
 								main.open_modal(SettingsPopup.new(main, true))
 							"weekrun":
+								if OS.get_environment("SHOT_NOGAMES") != "":
+									Meta.settings["minigames"] = false
 								main.screen._run_week()
 	var frames := int(OS.get_environment("SHOT_FRAMES")) if OS.get_environment("SHOT_FRAMES") != "" else 70
 	for i in frames:
@@ -481,6 +486,14 @@ static func _explore_shot(main: Node, out: String, test: bool) -> void:
 		em.joy._drag(em.joy.home + em.joy.global_position + Vector2(-50, -70))
 		await tree.process_frame
 		await tree.process_frame
+		if OS.get_environment("SHOT_BALL") != "":
+			# Close-up of the football (checks its patches); the HUD would cover it.
+			em.visible = false
+			hud._stats_panel.visible = false
+			p.visible = false
+			main.world.focus(ex._ball.position, 1.4, true)
+			for i in 10:
+				await tree.process_frame
 		var img: Image = main.get_viewport().get_texture().get_image()
 		img.save_png(out if out != "" else "user://shot.png")
 		print("SHOT saved ", out)

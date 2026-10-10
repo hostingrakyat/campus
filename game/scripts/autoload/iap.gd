@@ -97,8 +97,6 @@ func _grant(product_id: String, token: String) -> void:
 		Meta.save_meta()
 		return
 	Meta.purchases[product_id] = true
-	if p.get("no_ads", false):
-		Meta.no_ads = true
 	if p.has("item"):
 		Meta.owned[p.item] = true
 	Meta.add_diamonds(int(p.get("diamonds", 0)))

@@ -276,7 +276,7 @@ static func button(pair: Variant, color: Color = BLUE, cb: Callable = Callable()
 		for line in [main_t, sub_t]:
 			widest = maxf(widest, font_bold.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x)
 		var icon_w := size * 1.15 + 10.0 if icon_name != "" else 0.0
-		b.custom_minimum_size.x = minf(widest + 48.0 + icon_w, 300.0)
+		b.custom_minimum_size.x = 0.0 if b.get_meta("free_width", false) else minf(widest + 48.0 + icon_w, 300.0)
 	refresh.call()
 	b.add_theme_font_size_override("font_size", size)
 	b.add_theme_color_override("font_color", txt)
@@ -316,6 +316,15 @@ static func tap(c: Control, cb: Callable) -> void:
 			if not TouchScroll.gesture_was_drag and c.get_global_rect().has_point(e.global_position):
 				Audio.play("click", -3.0)
 				cb.call())
+
+
+## Lets a button shrink below its caption width (rows of equal buttons that share the screen width);
+## long captions are clipped instead of pushing the row off-screen.
+static func free_width(b: Button) -> Button:
+	b.set_meta("free_width", true)
+	b.custom_minimum_size.x = 0.0
+	b.clip_text = true
+	return b
 
 
 ## Tighter padding for small buttons in rows (tabs, nav).

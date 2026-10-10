@@ -15,7 +15,7 @@ Semua yang dibutuhkan untuk mengisi Play Console, siap unggah.
 | `app-ads.txt` | Taruh di root domain developer (`https://<domain>/app-ads.txt`) |
 
 ## Urutan submit (production)
-1. Ganti `EMAIL_KONTAK` di `privacy-policy.html` dan `play-console-forms.md`, unggah kebijakan privasi ke web.
+1. Unggah kebijakan privasi ke web (kontak: admin@hostingrakyat.co.id).
 2. Isi ID AdMob Mahasigma di `game/project.godot` (lihat `docs/MONETIZATION.md`), lalu build:
    `powershell -ExecutionPolicy Bypass -File tools\build_android.ps1 -Godot <path Godot>`.
    Skrip menolak build kalau masih memakai ID tes.

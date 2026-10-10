@@ -41,9 +41,9 @@ func _refresh() -> void:
 		tabs += [["snack", Loc.T("Jajan", "Snacks")], ["exchange", Loc.T("Tukar", "Exchange")]]
 	for t in tabs:
 		var key: String = t[0]
-		var b := Kit.compact(Kit.button(t[1], Kit.ORANGE if key == tab else Color("ddd5e8"), func():
+		var b := Kit.free_width(Kit.compact(Kit.button(t[1], Kit.ORANGE if key == tab else Color("ddd5e8"), func():
 			tab = key
-			_refresh(), 20, 56, false))
+			_refresh(), 20, 56, false)))
 		Kit.set_icon(b, {"diamond": "gem", "style": "shirt", "snack": "cup-soda", "exchange": "arrow-left-right"}[key], 20)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tabs_box.add_child(b)
@@ -83,7 +83,7 @@ func _diamond_tab() -> void:
 		var p: Dictionary = Data.IAP_PRODUCTS[pid]
 		var r := row_card()
 		list.add_child(r.get_parent())
-		r.add_child(Icon.make("diamond", 56))
+		r.add_child(_pack_art(p))
 		var col := Kit.vbox(2)
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		col.add_child(Kit.dual(p.name, 24, Kit.INK, HORIZONTAL_ALIGNMENT_LEFT, true))
@@ -92,8 +92,6 @@ func _diamond_tab() -> void:
 			info = "%d diamond" % p.diamonds
 		if p.has("item"):
 			info += " + " + Loc.main(Data.ITEMS[p.item].name)
-		if p.get("no_ads", false):
-			info = Loc.main(Loc.T("Rewarded tetap opsional", "Rewarded ads stay optional"))
 		col.add_child(Kit.label(info, 20, Kit.INK_SOFT))
 		r.add_child(col)
 		var owned := not Iap.can_buy(pid)
@@ -101,6 +99,31 @@ func _diamond_tab() -> void:
 		b.disabled = owned
 		r.add_child(b)
 	list.add_child(Kit.label(Loc.main(Iap.status_note()), 18, Kit.INK_SOFT, null, HORIZONTAL_ALIGNMENT_CENTER, true))
+
+
+## Picture for an IAP pack: a pile that grows with the amount, or the bundled outfit with a gem badge.
+func _pack_art(p: Dictionary) -> Control:
+	var box := Control.new()
+	box.custom_minimum_size = Vector2(92, 92)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if p.has("item"):
+		var pic := ItemThumbs.rect(main, p.item, 92)
+		box.add_child(pic)
+		var gem := Icon.make("diamond", 40)
+		gem.position = Vector2(54, 54)
+		box.add_child(gem)
+		return box
+	var d: int = p.diamonds
+	var spots: Array = [Vector2(18, 18)]
+	if d >= 600:
+		spots = [Vector2(4, 40), Vector2(40, 40), Vector2(22, 22), Vector2(0, 8), Vector2(42, 6)]
+	elif d >= 250:
+		spots = [Vector2(4, 36), Vector2(38, 36), Vector2(21, 10)]
+	for pos in spots:
+		var gem := Icon.make("diamond", 56 if spots.size() == 1 else 48)
+		gem.position = pos
+		box.add_child(gem)
+	return box
 
 
 func _tiktok_row() -> void:
@@ -137,33 +160,31 @@ func _confirm_iap(pid: String) -> void:
 
 
 func _style_tab() -> void:
+	list.add_child(Kit.icon_label("sparkles", Loc.main(Loc.T("Ketuk barang untuk mencobanya dulu.", "Tap an item to try it on first.")), 20, Kit.INK_SOFT, Kit.font_bold))
 	for id in Data.ITEMS:
 		var it: Dictionary = Data.ITEMS[id]
 		if it.get("price_c", 1) == 0 or it.get("npc", false):
 			continue
 		var r := row_card(Color("fff6d6") if it.get("premium", false) else Color.WHITE)
 		list.add_child(r.get_parent())
+		Kit.tap(r.get_parent(), func(): _preview(id))
+		r.add_child(ItemThumbs.rect(main, id, 92))
 		var col := Kit.vbox(2)
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		col.add_child(Kit.dual(it.name, 24, Kit.INK, HORIZONTAL_ALIGNMENT_LEFT, true))
 		col.add_child(Kit.label(Loc.main(_slot_name(it.slot)), 18, Kit.INK_SOFT))
 		r.add_child(col)
 		if Meta.owns(id):
 			r.add_child(Kit.chip(Loc.main(Loc.T("Dimiliki", "Owned")), Color("e3f7ea"), Color("17643a"), 20))
 			continue
-		var is_d := it.has("price_d")
-		var price := int(it.price_d if is_d else it.price_c)
-		var price_box := Kit.hbox(4)
-		price_box.add_child(Icon.make("diamond" if is_d else "coin", 30))
-		price_box.add_child(Kit.label(Kit.fmt(price), 24, Kit.INK, Kit.font_bold))
-		price_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		r.add_child(price_box)
-		r.add_child(Kit.button(Loc.T("Beli", "Buy"), Kit.ORANGE, func():
-			var res := Game.buy_item(id)
-			Audio.play(("diamond" if is_d else "spend") if res.ok else "error", -2.0)
-			if res.ok:
-				Audio.play("unlock", -10.0)
-			main.toast(res.msg, Kit.GREEN if res.ok else Kit.RED), 20))
+		var right := Kit.vbox(6)
+		right.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		right.add_child(price_tag(it, 24))
+		var b := Kit.compact(Kit.button(Loc.T("Coba", "Try on"), Kit.ORANGE, func(): _preview(id), 20, 52, false), 14)
+		Kit.set_icon(b, "shirt", 20)
+		right.add_child(b)
+		r.add_child(right)
 
 
 func _snack_tab() -> void:
@@ -171,24 +192,40 @@ func _snack_tab() -> void:
 		var c: Dictionary = Data.CONSUMABLES[id]
 		var r := row_card()
 		list.add_child(r.get_parent())
+		Kit.tap(r.get_parent(), func(): _preview(id))
+		r.add_child(ItemThumbs.rect(main, id, 84))
 		var col := Kit.vbox(2)
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		col.add_child(Kit.dual(c.name, 24, Kit.INK, HORIZONTAL_ALIGNMENT_LEFT, true))
 		var fxs := []
 		for f in Kit.fx_text(c.fx):
 			fxs.append(f.text)
 		col.add_child(Kit.label(", ".join(fxs), 18, Color("17643a")))
 		r.add_child(col)
-		var is_d := c.has("price_d")
-		var price_box := Kit.hbox(4)
-		price_box.add_child(Icon.make("diamond" if is_d else "coin", 30))
-		price_box.add_child(Kit.label(str(c.price_d if is_d else c.price_c), 24, Kit.INK, Kit.font_bold))
-		price_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		r.add_child(price_box)
-		r.add_child(Kit.button(Loc.T("Beli", "Buy"), Kit.ORANGE, func():
+		var right := Kit.vbox(6)
+		right.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		right.add_child(price_tag(c, 24))
+		right.add_child(Kit.compact(Kit.button(Loc.T("Beli", "Buy"), Kit.ORANGE, func():
 			var res := Game.buy_consumable(id)
 			Audio.play("spend" if res.ok else "error", -3.0)
-			main.toast(res.msg, Kit.GREEN if res.ok else Kit.RED), 20))
+			main.toast(res.msg, Kit.GREEN if res.ok else Kit.RED), 20, 52, false), 14))
+		r.add_child(right)
+
+
+func _preview(id: String) -> void:
+	main.open_modal(ItemPreview.new(main, id, self))
+
+
+## Coin/diamond price with its icon (items and snacks).
+static func price_tag(def: Dictionary, size: int = 24) -> HBoxContainer:
+	var is_d := def.has("price_d")
+	var h := Kit.hbox(4)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.alignment = BoxContainer.ALIGNMENT_END
+	h.add_child(Icon.make("diamond" if is_d else "coin", int(size * 1.25)))
+	h.add_child(Kit.label(Kit.fmt(int(def.price_d if is_d else def.price_c)), size, Kit.INK, Kit.font_bold))
+	return h
 
 
 func _exchange_tab() -> void:

@@ -77,7 +77,7 @@ Hasil cek container cloud:
 Pagi    → Kuliah (absen, dosen datang/tidak, event kartu)
 Siang   → Urusan birokrasi / bimbingan / kerja part-time / organisasi
 Malam   → Tugas (SKS: Sistem Kebut Semalam), nongkrong, istirahat
-Akhir hari → Ringkasan stat, reward, [iklan interstitial opsional]
+Akhir hari → Ringkasan stat, reward, [tawaran iklan rewarded opsional]
 ```
 
 ### Stat Utama
@@ -129,7 +129,7 @@ Akhir hari → Ringkasan stat, reward, [iklan interstitial opsional]
 
 - Tombol "Nonton iklan +5 💎", **cap 5–8×/hari** dengan cooldown, supaya IAP tetap bernilai.
 - Penempatan natural: *double reward* di akhir hari, *revive* saat burnout, *retry* minigame, *skip* antrean TU (satir: "Bayar pakai iklan, bukan pungli").
-- Interstitial: hanya di transisi hari/semester, frekuensi maksimal 1 per 3 menit, **tidak** muncul di sesi pertama.
+- **Tanpa interstitial** (keputusan 2026-10): iklan hanya rewarded yang dipilih pemain; perbanyak tawaran rewarded sebagai gantinya.
 - Banner: hanya di menu, tidak saat gameplay.
 - Pakai **UMP consent** (dari plugin) dan mediation/bidding untuk menaikkan eCPM.
 
@@ -140,7 +140,6 @@ Akhir hari → Ringkasan stat, reward, [iklan interstitial opsional]
 | Produk | Harga (perkiraan) |
 |--------|-------------------|
 | Diamonds kecil / sedang / besar | Rp 5rb / 15rb / 49rb / 99rb |
-| **Hapus iklan interstitial** (rewarded tetap opsional) | Rp 29rb |
 | **Semester Pass** (battle pass bulanan: kosmetik + diamonds harian) | Rp 25rb |
 | Starter Pack "Maba" (sekali beli, diskon besar) | Rp 9rb |
 | Kosmetik: jaket almamater fiktif, motor, dekorasi kos, stiker WA | via Diamonds |

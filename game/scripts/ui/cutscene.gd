@@ -62,6 +62,10 @@ func _ready() -> void:
 	_box.offset_bottom = -26
 	_box.custom_minimum_size.y = 300
 	add_child(_box)
+	# The box sits above the tap catcher, so it advances the dialogue itself (not while choosing).
+	_box.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed and not _tap_btn.disabled:
+			_on_tap())
 	var v := Kit.vbox(12)
 	_box.add_child(v)
 	_who_row = Kit.hbox(12)

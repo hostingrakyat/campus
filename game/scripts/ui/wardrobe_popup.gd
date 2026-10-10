@@ -32,9 +32,9 @@ func _refresh() -> void:
 		c.queue_free()
 	for sl in ["top", "hair", "head", "face", "back", "aura"]:
 		var key: String = sl
-		var b := Kit.compact(Kit.button(ShopPopup._slot_name(sl), Kit.PINK if sl == slot else Color("ddd5e8"), func():
+		var b := Kit.free_width(Kit.compact(Kit.button(ShopPopup._slot_name(sl), Kit.PINK if sl == slot else Color("ddd5e8"), func():
 			slot = key
-			_refresh(), 18, 76, false), 4)
+			_refresh(), 18, 76, false), 4))
 		Kit.set_icon(b, {"top": "shirt", "hair": "scissors", "head": "crown", "face": "glasses", "back": "backpack", "aura": "sparkles"}[sl], 18, true)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tabs_box.add_child(b)

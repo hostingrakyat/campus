@@ -62,6 +62,9 @@ static func run(main: Node) -> void:
 		elif scr is HudScreen:
 			if scr._game:
 				scr._game.bot_play()
+			if scr._waiting:
+				# Activity caption waits for a tap (first tap finishes the typewriter).
+				scr._on_caption_tap()
 			if not scr.running:
 				var s: Dictionary = Game.s
 				var tag := "%d-%d" % [s.sem, s.week]

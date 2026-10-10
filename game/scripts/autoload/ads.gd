@@ -1,16 +1,13 @@
 extends Node
-## Ads. Real AdMob (Poing Studios plugin) when the native plugin is present; otherwise, or when no ad
-## could be loaded, rewarded placements fall back to an in-house ad so the reward flow always works.
-## Interstitials have no fallback in release builds (no ad is better than a fake one).
-## Ad unit IDs come from ProjectSettings (mahasigma/ads/*); the defaults are Google's test units.
+## Ads. Rewarded only: an ad plays solely when the player taps a "watch an ad" offer, never on its own.
+## Real AdMob (Poing Studios plugin) when the native plugin is present; otherwise, or when no ad could be
+## loaded, the offer falls back to an in-house ad so the reward flow always works.
+## The ad unit ID comes from ProjectSettings (mahasigma/ads/rewarded_unit); the default is Google's test unit.
 
-const INTERSTITIAL_COOLDOWN := 150.0
 const BACKEND := "res://scripts/monetization/admob_backend.gd"
 const TEST_REWARDED_UNIT := "ca-app-pub-3940256099942544/5224354917"
-const TEST_INTERSTITIAL_UNIT := "ca-app-pub-3940256099942544/1033173712"
 
 var backend: Node
-var _last_interstitial := -1000.0
 var _busy := false
 
 
@@ -18,9 +15,7 @@ func _ready() -> void:
 	if OS.get_name() == "Android" and Engine.has_singleton("PoingGodotAdMob"):
 		backend = load(BACKEND).new()
 		add_child(backend)
-		backend.start(
-			str(ProjectSettings.get_setting("mahasigma/ads/rewarded_unit", TEST_REWARDED_UNIT)),
-			str(ProjectSettings.get_setting("mahasigma/ads/interstitial_unit", TEST_INTERSTITIAL_UNIT)))
+		backend.start(str(ProjectSettings.get_setting("mahasigma/ads/rewarded_unit", TEST_REWARDED_UNIT)))
 
 
 ## "admob" once the SDK is up, otherwise "house".
@@ -55,33 +50,16 @@ func show_rewarded(placement: String, on_done: Callable) -> void:
 		backend.show_rewarded(func(result: String):
 			_busy = false
 			if result == "failed":
-				_show_house(true, placement, finish)
+				_show_house(placement, finish)
 			else:
 				finish.call(result == "earned"))
 		return
-	_show_house(true, placement, finish)
-
-
-## Interstitials only at natural breaks, never in the first minutes, never for no-ads buyers.
-func maybe_interstitial(placement: String) -> void:
-	if Meta.no_ads or _busy:
-		return
-	var now := Time.get_ticks_msec() / 1000.0
-	if now < 180.0 or now - _last_interstitial < INTERSTITIAL_COOLDOWN:
-		return
-	if backend and backend.has_interstitial():
-		_last_interstitial = now
-		_busy = true
-		backend.show_interstitial(func(_shown: bool): _busy = false)
-	elif OS.is_debug_build():
-		# Desktop/debug: keep the break visible so pacing can be tested without the SDK.
-		_last_interstitial = now
-		_show_house(false, placement, func(_ok: bool): pass)
+	_show_house(placement, finish)
 
 
 ## In-house full-screen ad (fallback): countdown, progress bar, close button once it may be skipped,
-## and a reward confirmation for rewarded ads.
-func _show_house(rewarded: bool, placement: String, cb: Callable) -> void:
+## and a reward confirmation.
+func _show_house(_placement: String, cb: Callable) -> void:
 	_busy = true
 	Audio.duck(true)
 	var layer := CanvasLayer.new()
@@ -144,33 +122,22 @@ func _show_house(rewarded: bool, placement: String, cb: Callable) -> void:
 		_busy = false
 		Audio.duck(false)
 		cb.call(ok)
-	close.pressed.connect(func():
-		if rewarded:
-			# Closing before the end forfeits the reward, like real rewarded ads.
-			finish.call(prog.value >= 100.0)
-		else:
-			finish.call(true))
+	close.pressed.connect(func(): finish.call(prog.value >= 100.0))
 
-	var secs := 5.0 if rewarded else 3.0
-	var skip_after := secs if rewarded else 1.5
+	var secs := 5.0
 	var t := 0.0
-	while t < secs and not state.done:
+	while t < secs:
 		await get_tree().process_frame
+		if state.done:
+			return
 		t += get_process_delta_time()
 		prog.value = t / secs * 100.0
-		var left := ceili(secs - t)
-		(count.get_child(0) as Label).text = (Loc.main(Loc.T("Hadiah dalam %d", "Reward in %d")) if rewarded else Loc.main(Loc.T("Lewati dalam %d", "Skip in %d"))) % left
-		if t >= skip_after and not close.visible:
-			close.visible = true
-			Fx.pop_in(close)
-	if state.done:
-		return
+		(count.get_child(0) as Label).text = Loc.main(Loc.T("Hadiah dalam %d", "Reward in %d")) % ceili(secs - t)
 	prog.value = 100.0
-	if rewarded:
-		(count.get_child(0) as Label).text = Loc.main(Loc.T("Hadiah didapat!", "Reward earned!"))
-		Audio.play("unlock", -6.0)
-		var ok_btn := Kit.button(Loc.T("Ambil hadiah", "Claim reward"), Kit.GREEN, func(): finish.call(true), 26)
-		v.add_child(ok_btn)
-		Fx.pop_in(ok_btn)
-	else:
-		(count.get_child(0) as Label).text = Loc.main(Loc.T("Bisa ditutup", "You can close"))
+	close.visible = true
+	Fx.pop_in(close)
+	(count.get_child(0) as Label).text = Loc.main(Loc.T("Hadiah didapat!", "Reward earned!"))
+	Audio.play("unlock", -6.0)
+	var ok_btn := Kit.button(Loc.T("Ambil hadiah", "Claim reward"), Kit.GREEN, func(): finish.call(true), 26)
+	v.add_child(ok_btn)
+	Fx.pop_in(ok_btn)

@@ -138,6 +138,18 @@ func follow(size: float = 13.0, frac: float = 0.33, instant: bool = false) -> vo
 	following = true
 
 
+## Snapshot of where the camera is heading, so a temporary close-up (shop try-on) can hand it back.
+func cam_state() -> Dictionary:
+	return {"focus": _cam_target_focus, "size": _cam_target_size, "frac": _cam_target_frac, "following": following}
+
+
+func restore_cam(st: Dictionary) -> void:
+	if st.get("following", false):
+		follow(st.size, st.frac)
+	else:
+		focus(st.focus, st.size, false, st.frac)
+
+
 func _update_camera() -> void:
 	var yaw := deg_to_rad(38.0)
 	var pitch := deg_to_rad(-33.0)

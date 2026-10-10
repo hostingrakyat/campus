@@ -21,6 +21,12 @@ var _curtain: ColorRect
 var _caption: PanelContainer
 var _cap_box: VBoxContainer
 var _skip := false
+var _tap_catch: Button
+var _cap_hint: Label
+var _cap_tw: Tween
+var _cap_line: Label
+var _waiting := false
+var _continued := false
 var _stats_panel: PanelContainer
 var _explore_btn: Button
 var _explore: ExploreMode
@@ -62,7 +68,7 @@ func _ready() -> void:
 		[Loc.T("Akademik", "Academics"), Kit.PURPLE, func(): main.open_modal(AcademicPopup.new(main))],
 		[Loc.T("Menu", "Menu"), Color("8a8398"), func(): main.open_modal(SettingsPopup.new(main, true))],
 	]:
-		var b := Kit.compact(Kit.button(n[0], n[1], n[2], 18, 84, false))
+		var b := Kit.free_width(Kit.compact(Kit.button(n[0], n[1], n[2], 18, 84, false)))
 		Kit.set_icon(b, Kit.icon_for(n[0]), 18, true)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nav.add_child(b)
@@ -283,12 +289,44 @@ func _build_planner(animate: bool = false) -> void:
 		nv.add_child(nh)
 		nv.add_child(Kit.dual(news.text, 18, Kit.INK_SOFT))
 		planner.add_child(card)
+	_boost_offer()
 	for i in Data.SLOTS.size():
 		var row := _slot_row(i)
 		row.set_meta("slot_row", i)
 		planner.add_child(row)
 	if animate:
 		Fx.stagger(planner, 0.05)
+
+
+## Opt-in rewarded offer, once a week: watch an ad for an energy + mental boost.
+func _boost_offer() -> void:
+	var s: Dictionary = Game.s
+	var key := "ad_boost_%d_%d" % [s.sem, s.week]
+	if s.flags.get(key, false) or Ads.rewarded_left() <= 0:
+		return
+	var en := int(Data.AD_WEEK_BOOST.energy)
+	var me := int(Data.AD_WEEK_BOOST.mental)
+	var card := Kit.panel(Color("e3f7ea"), 18, 10)
+	var h := Kit.hbox(10)
+	card.add_child(h)
+	h.add_child(Kit.icon_rect("tv", 30, Kit.GREEN.darkened(0.3)))
+	var d := Kit.dual(Loc.T("Nonton iklan: +%d Energi, +%d Mental (sekali minggu ini)" % [en, me], "Watch an ad: +%d Energy, +%d Mental (once this week)" % [en, me]), 19, Kit.INK, HORIZONTAL_ALIGNMENT_LEFT, true)
+	d.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(d)
+	var b := Kit.compact(Kit.button(Loc.T("Tonton", "Watch"), Kit.GREEN, func():
+		Ads.show_rewarded("week_boost", func(ok: bool):
+			if not ok:
+				return
+			for k in Data.AD_WEEK_BOOST:
+				Sim._apply_fx(Game.s, k, Data.AD_WEEK_BOOST[k])
+			Game.s.flags[key] = true
+			Audio.play("levelup", -6.0)
+			main.toast(Loc.T("Semangat naik! +%d Energi, +%d Mental" % [en, me], "Feeling better! +%d Energy, +%d Mental" % [en, me]), Kit.GREEN)
+			Game.touch()), 18, 52, false), 12)
+	Kit.set_icon(b, "play", 18)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(b)
+	planner.add_child(card)
 
 
 func _slot_row(i: int) -> Control:
@@ -445,14 +483,13 @@ func _run_week() -> void:
 			if entry.fx.has(k):
 				disp[k] = disp[k] + int(round(entry.fx[k])) if k == "coins" else clampi(disp[k] + int(round(entry.fx[k])), 0, 100)
 		_display(disp)
-		var hold := 1.3 if Meta.settings.get("fast_scenes", false) else 2.8
-		await _hold_scene(hold * (0.6 if not game_cfg.is_empty() else 1.0))
+		await _wait_continue(not game_cfg.is_empty())
 	_caption.visible = false
 	_hold = false
 	for n in res.notes:
 		main.toast(n, Kit.INK)
 	refresh()
-	if res.wages > 0 and int(s.week) % 3 == 0 and Ads.rewarded_left() > 0:
+	if res.wages > 0 and Ads.rewarded_left() > 0:
 		await _offer_double_wages(res.wages)
 	if Game.s.phase != "ending":
 		var ev := Game.pick_event()
@@ -477,11 +514,8 @@ func _run_week() -> void:
 		main.goto("ending")
 		return
 	if nxt == "khs":
-		Ads.maybe_interstitial("semester_end")
 		main.goto("khs")
 		return
-	if int(Game.s.week) % 4 == 1:
-		Ads.maybe_interstitial("week_%d" % Game.s.week)
 	plan = Game.suggest_plan()
 	_set_busy(false)
 	refresh()
@@ -521,16 +555,52 @@ func _cover(on: bool) -> void:
 	await tw.finished
 
 
-func _hold_scene(t: float) -> void:
+## Holds the activity caption until the player taps it (or anywhere on screen), so there is always time
+## to read. With Auto on it moves on by itself; Skip runs through the rest of the week.
+func _wait_continue(after_game: bool) -> void:
+	_continued = false
+	_waiting = true
+	_tap_catch.visible = true
 	var el := 0.0
-	while el < t and not _skip:
+	while not _continued and not _skip:
+		var auto: bool = Meta.settings.get("fast_scenes", false)
+		_cap_hint.visible = not auto
+		if auto and el >= (2.0 if after_game else 3.2):
+			break
 		await get_tree().process_frame
 		el += get_process_delta_time()
+	_waiting = false
+	_tap_catch.visible = false
+	_cap_hint.visible = false
 	if _skip:
 		await get_tree().create_timer(0.08).timeout
 
 
+## First tap finishes the typewriter line, the next one continues.
+func _on_caption_tap() -> void:
+	if not _waiting:
+		return
+	if _cap_tw and _cap_tw.is_valid() and _cap_tw.is_running():
+		_cap_tw.kill()
+		if is_instance_valid(_cap_line):
+			_cap_line.visible_ratio = 1.0
+		return
+	_continued = true
+
+
 func _build_caption() -> void:
+	# Invisible full-screen catcher under the caption: tapping anywhere continues too.
+	_tap_catch = Button.new()
+	_tap_catch.flat = true
+	_tap_catch.focus_mode = Control.FOCUS_NONE
+	_tap_catch.set_meta("silent", true)
+	var empty := StyleBoxEmpty.new()
+	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+		_tap_catch.add_theme_stylebox_override(st, empty)
+	Kit.full_rect(_tap_catch)
+	_tap_catch.visible = false
+	_tap_catch.pressed.connect(_on_caption_tap)
+	add_child(_tap_catch)
 	_caption = Kit.panel(Kit.PAPER, 30, 20)
 	_caption.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	_caption.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -543,10 +613,19 @@ func _build_caption() -> void:
 	_caption.add_child(v)
 	_cap_box = Kit.vbox(8)
 	v.add_child(_cap_box)
+	Kit.tap(_caption, _on_caption_tap)
 	var row := Kit.hbox(10)
 	v.add_child(row)
+	_cap_hint = Kit.label(Loc.main(Loc.T("Ketuk untuk lanjut  >", "Tap to continue  >")), 18, Kit.INK_SOFT, Kit.font_bold)
+	_cap_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_cap_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_cap_hint.visible = false
+	row.add_child(_cap_hint)
+	var blink := _cap_hint.create_tween().set_loops()
+	blink.tween_property(_cap_hint, "modulate:a", 0.3, 0.6)
+	blink.tween_property(_cap_hint, "modulate:a", 1.0, 0.6)
 	row.add_child(Kit.spacer(0, true))
-	var fast := Kit.compact(Kit.button(Loc.T("Cepat", "Fast"), Kit.BLUE if Meta.settings.get("fast_scenes", false) else Color("c9c2d6"), Callable(), 18, 50, false), 14)
+	var fast := Kit.compact(Kit.button(Loc.T("Otomatis", "Auto"), Kit.BLUE if Meta.settings.get("fast_scenes", false) else Color("c9c2d6"), Callable(), 18, 50, false), 14)
 	Kit.on_tap(fast, func():
 		Meta.settings["fast_scenes"] = not Meta.settings.get("fast_scenes", false)
 		Meta.save_meta()
@@ -557,6 +636,8 @@ func _build_caption() -> void:
 
 
 func _show_caption(entry: Dictionary) -> void:
+	_cap_tw = null
+	_cap_line = null
 	for c in _cap_box.get_children():
 		c.queue_free()
 	var s: Dictionary = Game.s
@@ -573,7 +654,10 @@ func _show_caption(entry: Dictionary) -> void:
 	if not line.is_empty():
 		var d := Kit.dual(line, 23)
 		_cap_box.add_child(d)
-		Fx.typewriter(d.main_label, 90.0)
+		_cap_line = d.main_label
+		_cap_line.visible_ratio = 0.0
+		_cap_tw = _cap_line.create_tween()
+		_cap_tw.tween_property(_cap_line, "visible_ratio", 1.0, clampf(_cap_line.text.length() / 45.0, 0.3, 2.5))
 		if not entry.note.is_empty() and v.has("text") and entry.action != "bimbingan":
 			_cap_box.add_child(Kit.dual(v.text, 19, Kit.INK_SOFT))
 	var chips := HFlowContainer.new()

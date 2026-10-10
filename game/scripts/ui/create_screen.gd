@@ -42,7 +42,7 @@ func _ready() -> void:
 	pg.head.add_child(tabs)
 	for t in [["prodi", Loc.T("Prodi", "Major")], ["skin", Loc.T("Kulit", "Skin")], ["hair", Loc.T("Rambut", "Hair")], ["top", Loc.T("Baju", "Outfit")]]:
 		var key: String = t[0]
-		var b := Kit.compact(Kit.button(t[1], Kit.PURPLE if key == tab else Color("c9c2d6"), func(): _set_tab(key), 20))
+		var b := Kit.free_width(Kit.compact(Kit.button(t[1], Kit.PURPLE if key == tab else Color("c9c2d6"), func(): _set_tab(key), 20)))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.set_meta("tab", key)
 		tabs.add_child(b)

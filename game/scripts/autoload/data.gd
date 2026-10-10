@@ -248,10 +248,12 @@ const IAP_PRODUCTS := {
 	"diamonds_250": {"diamonds": 250, "price": "Rp 49.000", "name": {"id": "Sekantong Diamond", "en": "Bag of Diamonds"}},
 	"diamonds_600": {"diamonds": 600, "price": "Rp 99.000", "name": {"id": "Sekoper Diamond", "en": "Suitcase of Diamonds"}},
 	"starter_maba": {"diamonds": 100, "price": "Rp 9.000", "once": true, "item": "top_hoodie_gold", "name": {"id": "Paket Maba (sekali beli)", "en": "Freshman Pack (one-time)"}},
-	"no_ads": {"diamonds": 0, "price": "Rp 29.000", "once": true, "no_ads": true, "name": {"id": "Hapus Iklan Interstitial", "en": "Remove Interstitial Ads"}},
 }
 const REWARDED_DIAMONDS := 5
-const REWARDED_DAILY_CAP := 8
+const REWARDED_DAILY_CAP := 15
+## Opt-in rewarded offers (the game has no interstitials). Each is a button the player chooses to tap.
+const AD_WEEK_BOOST := {"energy": 25.0, "mental": 10.0}  # once per week, from the planner
+const AD_KHS_BONUS := 200  # coins, once per semester report
 ## One-time thank-you for following the studio on TikTok (trust-based: granted on tap).
 const TIKTOK_URL := "https://www.tiktok.com/@hostingrakyat"
 const TIKTOK_HANDLE := "@hostingrakyat"

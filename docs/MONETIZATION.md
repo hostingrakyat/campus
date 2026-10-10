@@ -5,7 +5,7 @@ Sejak v0.5.0 game memakai SDK asli, dengan fallback otomatis kalau belum aktif.
 | | Asli | Fallback (kalau plugin/iklan/produk belum siap) |
 |---|---|---|
 | Iklan berhadiah | AdMob via plugin **Poing Studios godot-admob 5.1.0** | Iklan internal Mahasigma (hadiah tetap diberikan, maks 8/hari) |
-| Interstitial | AdMob | Dilewati di build rilis; iklan internal hanya di build debug/desktop |
+| Interstitial | Tidak ada | Game hanya memakai iklan rewarded yang dipilih pemain sendiri |
 | IAP | **GodotGooglePlayBilling 3.3.0** (Billing Library 9.1) | Debug/desktop: disimulasikan. Rilis: ditolak dengan pesan (diamond tidak gratis) |
 
 Kode: `scripts/autoload/ads.gd`, `scripts/autoload/iap.gd` (facade, API publik tetap),
@@ -16,7 +16,7 @@ Plugin: `game/addons/admob`, `game/addons/GodotGooglePlayBilling` (keduanya akti
 
 Semua ID di bawah saat ini memakai **ID tes Google** (iklan tes tampil, tidak menghasilkan uang).
 
-1. **AdMob** (apps.admob.com): buat app Android `com.mahasigma.simulator`, buat 2 unit iklan (Rewarded, Interstitial).
+1. **AdMob** (apps.admob.com): buat app Android `com.hostingrakyat.mahasigma`, buat 1 unit iklan Rewarded (game tidak memakai interstitial).
    Isi di `game/project.godot` (atau Project Settings di editor):
    ```ini
    [admob]
@@ -24,7 +24,6 @@ Semua ID di bawah saat ini memakai **ID tes Google** (iklan tes tampil, tidak me
 
    [mahasigma]
    ads/rewarded_unit="ca-app-pub-XXXXXXXXXXXXXXXX/1111111111"
-   ads/interstitial_unit="ca-app-pub-XXXXXXXXXXXXXXXX/2222222222"
    ```
    Lalu: buat pesan GDPR di AdMob > Privacy & messaging (UMP; form consent otomatis muncul untuk EEA/UK, tombol
    "Privasi iklan" muncul di Pengaturan bila diwajibkan), dan pasang `app-ads.txt` di domain developer.
@@ -37,7 +36,6 @@ Semua ID di bawah saat ini memakai **ID tes Google** (iklan tes tampil, tidak me
    | `diamonds_250` | consumable | Rp49.000 |
    | `diamonds_600` | consumable | Rp99.000 |
    | `starter_maba` | sekali beli (100💎 + Hoodie Sigma Emas) | Rp9.000 |
-   | `no_ads` | sekali beli | Rp29.000 |
 
    Harga yang tampil di game diambil dari Play (mata uang lokal); harga acuan hanya dipakai kalau Play belum menjawab.
    Produk baru bisa dibeli setelah AAB diunggah ke track mana pun (internal testing cukup) dan akun penguji
@@ -46,7 +44,7 @@ Semua ID di bawah saat ini memakai **ID tes Google** (iklan tes tampil, tidak me
 
 ## Alur teknis
 
-- **Iklan:** UMP consent → `MobileAds.initialize` (max rating T, bukan child-directed) → preload 1 rewarded + 1 interstitial,
+- **Iklan:** UMP consent → `MobileAds.initialize` (max rating T, bukan child-directed) → preload 1 rewarded,
   muat ulang setelah dipakai, retry dengan backoff (8 dtk … 3 menit) saat gagal/no fill. Hadiah hanya diberikan pada callback
   `on_user_earned_reward`; menutup lebih awal = tidak dapat hadiah. Kalau iklan gagal tampil, otomatis pindah ke iklan internal.
 - **IAP:** connect → query produk + query pembelian (restore). Consumable diberikan setelah `consume` sukses; sekali-beli
@@ -60,11 +58,17 @@ Semua ID di bawah saat ini memakai **ID tes Google** (iklan tes tampil, tidak me
 
 | Placement | Jenis | Kapan |
 |---|---|---|
-| `shop_diamonds` / tombol "+" diamond | Rewarded | Kapan saja, cap harian 8 |
-| `double_wages` | Rewarded | Setiap 3 minggu bila ada gaji |
-| `ukt_om` | Rewarded | Sekali per semester di layar UKT |
-| `krs_retry` | Rewarded | Sekali setelah War KRS bila ada Kelas B |
-| `semester_end`, `week_N` | Interstitial | Transisi saja, cooldown 150 dtk, tidak di 3 menit pertama, hilang dengan "Hapus Iklan" |
+Semua iklan **rewarded dan opt-in**: hanya tampil setelah pemain menekan tombol "Nonton iklan" yang jelas hadiahnya.
+Tidak ada interstitial, banner, atau iklan yang muncul sendiri. Cap gabungan 15 iklan/hari (`Data.REWARDED_DAILY_CAP`).
+
+| Placement | Hadiah | Kapan ditawarkan |
+|---|---|---|
+| `shop_diamonds` / tombol "+" diamond | +5 diamond | Kapan saja |
+| `week_boost` | +25 Energi, +10 Mental (`Data.AD_WEEK_BOOST`) | Kartu di rencana minggu, sekali per minggu |
+| `double_wages` | Gaji minggu itu 2x | Akhir minggu bila ada gaji |
+| `khs_bonus` | +200 koin (`Data.AD_KHS_BONUS`) | Layar KHS, sekali per semester |
+| `ukt_om` | +300 koin | Sekali per semester di layar UKT |
+| `krs_retry` | Ulang War KRS | Sekali setelah War KRS bila ada Kelas B |
 
 Tidak ada iklan atau pembelian yang terkait ending kesehatan mental.
 

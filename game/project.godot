@@ -10,13 +10,14 @@ config_version=5
 
 [admob]
 
+general/android/app_id="ca-app-pub-7068331789441363~6511657701"
 general/ios/enabled=false
 
 [application]
 
 config/name="Mahasigma Simulator"
 config/description="Sigma College Student Simulator"
-config/version="0.5.0"
+config/version="0.5.1"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.98, 0.95, 0.88, 1)
@@ -58,8 +59,7 @@ pointing/emulate_touch_from_mouse=true
 
 [mahasigma]
 
-ads/rewarded_unit="ca-app-pub-3940256099942544/5224354917"
-ads/interstitial_unit="ca-app-pub-3940256099942544/1033173712"
+ads/rewarded_unit="ca-app-pub-7068331789441363/3035447124"
 iap/simulate_when_unavailable=false
 
 [rendering]

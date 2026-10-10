@@ -11,7 +11,7 @@ Disesuaikan dengan kode v0.5.0 (AdMob + Play Billing, tanpa akun/server).
 | Gratis / berbayar | Gratis |
 | Kategori | Simulasi |
 | Tag (pilih s.d. 5) | Simulasi kehidupan, Kasual, Bergaya kartun/3D, Pemain tunggal, Offline |
-| Email developer | EMAIL_KONTAK |
+| Email developer | admin@hostingrakyat.co.id |
 | Situs | https://hostingrakyat.co.id (opsional) |
 | Kebijakan privasi (URL) | Unggah `store/privacy-policy.html`, mis. ke `https://hostingrakyat.co.id/mahasigma/privacy-policy.html` |
 
@@ -19,7 +19,7 @@ Disesuaikan dengan kode v0.5.0 (AdMob + Play Billing, tanpa akun/server).
 | Bagian | Jawaban |
 |---|---|
 | Kebijakan privasi | URL di atas |
-| Iklan | **Ya, aplikasi berisi iklan** (AdMob: rewarded + interstitial) |
+| Iklan | **Ya, aplikasi berisi iklan** (AdMob rewarded saja: hanya tampil kalau pemain menekan tombol "Nonton iklan") |
 | Akses aplikasi | Semua fitur tersedia tanpa login / tanpa akses khusus |
 | Target audiens | **16-17 dan 18+** (jangan centang di bawah 13; jangan ikut Designed for Families). 13-15 boleh ditambah, tapi iklan jadi wajib family-safe |
 | Konten yang menarik minat anak? | Tidak |
@@ -72,10 +72,8 @@ Perkiraan hasil: PEGI 12 / ESRB Teen / IARC 12+–16+ (karena tema kesehatan men
 | `diamonds_250` | Sekantong Diamond (250) | Consumable | Rp49.000 |
 | `diamonds_600` | Sekoper Diamond (600) | Consumable | Rp99.000 |
 | `starter_maba` | Paket Maba: 100 diamond + Hoodie Sigma Emas | Sekali beli | Rp9.000 |
-| `no_ads` | Hapus Iklan Interstitial | Sekali beli | Rp29.000 |
 
-Deskripsi produk (contoh): "60 diamond untuk kosmetik premium, minuman energi, atau ditukar koin." / "Menghapus iklan
-interstitial selamanya. Iklan berhadiah tetap opsional."
+Deskripsi produk (contoh): "60 diamond untuk kosmetik premium, minuman energi, atau ditukar koin."
 Produk baru bisa diaktifkan setelah AAB pertama diunggah ke track mana pun.
 
 ## AdMob

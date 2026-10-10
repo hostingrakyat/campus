@@ -9,7 +9,6 @@ var diamonds := 0
 var owned: Dictionary = {}
 var endings: Dictionary = {}
 var purchases: Dictionary = {}
-var no_ads := false
 var settings := {"lang": 0, "content_note_seen": false}
 var ads_day := ""
 var ads_count := 0
@@ -35,7 +34,6 @@ func load_meta() -> void:
 	owned = d.get("owned", {})
 	endings = d.get("endings", {})
 	purchases = d.get("purchases", {})
-	no_ads = d.get("no_ads", false)
 	settings.merge(d.get("settings", {}), true)
 	ads_day = d.get("ads_day", "")
 	ads_count = int(d.get("ads_count", 0))
@@ -46,7 +44,7 @@ func save_meta() -> void:
 	var f := FileAccess.open(PATH, FileAccess.WRITE)
 	f.store_string(JSON.stringify({
 		"diamonds": diamonds, "owned": owned, "endings": endings, "purchases": purchases,
-		"no_ads": no_ads, "settings": settings, "ads_day": ads_day, "ads_count": ads_count, "runs": runs,
+		"settings": settings, "ads_day": ads_day, "ads_count": ads_count, "runs": runs,
 	}))
 	changed.emit()
 
