@@ -48,7 +48,8 @@ static func run(main: Node, shot: String, out: String) -> void:
 		await _scroll_test(main)
 		return
 	if shot == "autoplay":
-		Autoplay.run(main)
+		# tests/ is excluded from exports, so this dev-only tool must not reference the class statically.
+		load("res://tests/autoplay.gd").run(main)
 		return
 	if shot == "demo":
 		await _demo(main)

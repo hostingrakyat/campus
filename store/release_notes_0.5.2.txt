@@ -1,0 +1,8 @@
+<id>
+- Perbaikan iklan berhadiah biar lebih stabil.
+- Perbaikan kecil lainnya.
+</id>
+<en-US>
+- Rewarded ads are now more reliable.
+- Other small fixes.
+</en-US>
