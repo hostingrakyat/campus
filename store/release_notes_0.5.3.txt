@@ -1,0 +1,10 @@
+<en-US>
+- New: ITK PDH Uniform (Limited)! Visit the Hosting Rakyat booth at ITK, get a gift code, then enter it in Settings > Gift Code to unlock the navy ITK campus uniform for your student.
+- Cosmetic only, never sold in the shop.
+- Small fixes.
+</en-US>
+<id>
+- Baru: Seragam PDH ITK (Limited)! Mampir ke booth Hosting Rakyat di ITK, ambil kode hadiahnya, terus masukin di Pengaturan > Kode Hadiah buat buka seragam PDH ITK buat karakter kamu.
+- Cuma kosmetik, nggak dijual di Toko.
+- Perbaikan kecil.
+</id>

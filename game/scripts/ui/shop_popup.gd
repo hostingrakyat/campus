@@ -163,7 +163,7 @@ func _style_tab() -> void:
 	list.add_child(Kit.icon_label("sparkles", Loc.main(Loc.T("Ketuk barang untuk mencobanya dulu.", "Tap an item to try it on first.")), 20, Kit.INK_SOFT, Kit.font_bold))
 	for id in Data.ITEMS:
 		var it: Dictionary = Data.ITEMS[id]
-		if it.get("price_c", 1) == 0 or it.get("npc", false):
+		if it.get("price_c", 1) == 0 or it.get("npc", false) or it.get("limited", false):
 			continue
 		var r := row_card(Color("fff6d6") if it.get("premium", false) else Color.WHITE)
 		list.add_child(r.get_parent())

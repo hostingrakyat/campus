@@ -26,6 +26,14 @@ static func run(main: Node, shot: String, out: String) -> void:
 	if shot == "icon":
 		await _icon(main, out)
 		return
+	if shot == "itk_pdh" or shot == "itk_pdh_side":
+		var itk_look := {"skin": 1, "hair": "hair_short", "hair_color": 0, "top": Data.ITK_LIMITED_ITEM, "head": "head_none", "face": "face_none", "back": "back_none", "aura": "aura_none"}
+		await _icon(main, out, itk_look, 1.0, 2.1, -14.0 if shot == "itk_pdh" else -62.0)
+		return
+	if shot == "wardrobe_itk" or shot == "itk_close":
+		Meta.owned[Data.ITK_LIMITED_ITEM] = true
+		look["top"] = Data.ITK_LIMITED_ITEM
+		look["back"] = "back_none"
 	if shot.begins_with("stage_"):
 		await _stage_shot(main, shot.trim_prefix("stage_"), out)
 		return
@@ -62,7 +70,7 @@ static func run(main: Node, shot: String, out: String) -> void:
 			main.open_modal(ContentNote.new(main), false)
 		"create":
 			main.goto("create")
-		"ukt", "ukt_phk", "krs", "war", "week", "weekrun", "settings", "event", "picker", "shop", "shop_d", "shop_s", "tryon", "tryon_s", "wardrobe", "jobs", "academic", "khs", "ending_balance", "ending_padam", "ending_rawat", "ending_do", "gallery":
+		"ukt", "ukt_phk", "krs", "war", "week", "weekrun", "settings", "event", "picker", "shop", "shop_d", "shop_s", "tryon", "tryon_s", "wardrobe", "wardrobe_itk", "itk_close", "redeem", "jobs", "academic", "khs", "ending_balance", "ending_padam", "ending_rawat", "ending_do", "gallery":
 			Game.new_run("Ayu", "IF", look)
 			Game.s.coins = 1850
 			Meta.diamonds = 125
@@ -142,6 +150,23 @@ static func run(main: Node, shot: String, out: String) -> void:
 								main.open_modal(AcademicPopup.new(main))
 							"settings":
 								main.open_modal(SettingsPopup.new(main, true))
+							"wardrobe_itk":
+								main.open_modal(WardrobePopup.new(main))
+							"itk_close":
+								main.ui.visible = false
+								var p: VinylChar = main.world.player
+								p.face(Vector3(0.35, 0, 1))
+								main.world.focus(p.position + Vector3(0, 0.95, 0), 2.6, true, 0.5)
+							"redeem":
+								# Claims a fresh code made with the embedded key (dev shot only).
+								Meta.owned.erase(Data.ITK_LIMITED_ITEM)
+								Meta.redeemed.clear()
+								main.open_modal(SettingsPopup.new(main, true))
+								var rp := RedeemPopup.new(main)
+								main.open_modal(rp)
+								var body := "HJKMNPQR"
+								rp.field.text = (body + RedeemCodes.tag(BoothKey.GAME_KEY, body, 3) + "ABCD").to_lower()
+								rp.claim()
 							"weekrun":
 								if OS.get_environment("SHOT_NOGAMES") != "":
 									Meta.settings["minigames"] = false
@@ -156,7 +181,7 @@ static func run(main: Node, shot: String, out: String) -> void:
 
 
 ## Renders the launcher icon subject (sigma student head-and-shoulders) on a transparent background.
-static func _icon(main: Node, out: String) -> void:
+static func _icon(main: Node, out: String, look: Dictionary = {}, cam_y: float = 1.32, cam_size: float = 2.0, turn_deg: float = -14.0) -> void:
 	main.ui.visible = false
 	main.world.visible = false
 	main.get_viewport().transparent_bg = true
@@ -175,12 +200,14 @@ static func _icon(main: Node, out: String) -> void:
 	stage.add_child(sun)
 	var c := VinylChar.new()
 	stage.add_child(c)
-	c.build({"skin": 1, "hair": "hair_fringe", "hair_color": 0, "top": "top_hoodie_gold", "head": "head_none", "face": "face_shades", "back": "back_none", "aura": "aura_none"}, "IF")
-	c.rotation.y = deg_to_rad(-14)
+	if look.is_empty():
+		look = {"skin": 1, "hair": "hair_fringe", "hair_color": 0, "top": "top_hoodie_gold", "head": "head_none", "face": "face_shades", "back": "back_none", "aura": "aura_none"}
+	c.build(look, "IF")
+	c.rotation.y = deg_to_rad(turn_deg)
 	var cam := Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
-	cam.size = 2.0
-	cam.position = Vector3(0, 1.32, 6)
+	cam.size = cam_size
+	cam.position = Vector3(0, cam_y, 6)
 	stage.add_child(cam)
 	cam.make_current()
 	for i in 30:

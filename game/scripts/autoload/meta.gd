@@ -9,6 +9,8 @@ var diamonds := 0
 var owned: Dictionary = {}
 var endings: Dictionary = {}
 var purchases: Dictionary = {}
+## Booth gift codes already used on this device (normalised, see RedeemCodes).
+var redeemed: Array = []
 var settings := {"lang": 0, "content_note_seen": false}
 var ads_day := ""
 var ads_count := 0
@@ -34,19 +36,27 @@ func load_meta() -> void:
 	owned = d.get("owned", {})
 	endings = d.get("endings", {})
 	purchases = d.get("purchases", {})
+	var r: Variant = d.get("redeemed", [])
+	redeemed = (r as Array).duplicate() if r is Array else []
 	settings.merge(d.get("settings", {}), true)
 	ads_day = d.get("ads_day", "")
 	ads_count = int(d.get("ads_count", 0))
 	runs = int(d.get("runs", 0))
 
 
-func save_meta() -> void:
+## Returns false when the save file cannot be written.
+func save_meta() -> bool:
 	var f := FileAccess.open(PATH, FileAccess.WRITE)
+	if f == null:
+		push_warning("meta save failed: %s" % FileAccess.get_open_error())
+		return false
 	f.store_string(JSON.stringify({
-		"diamonds": diamonds, "owned": owned, "endings": endings, "purchases": purchases,
+		"diamonds": diamonds, "owned": owned, "endings": endings, "purchases": purchases, "redeemed": redeemed,
 		"settings": settings, "ads_day": ads_day, "ads_count": ads_count, "runs": runs,
 	}))
+	f.close()
 	changed.emit()
+	return true
 
 
 func owns(item_id: String) -> bool:

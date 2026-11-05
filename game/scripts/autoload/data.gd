@@ -208,6 +208,8 @@ const ITEMS := {
 	"top_varsity": {"slot": "top", "price_c": 1200, "color": Color("1d2a4d"), "name": {"id": "Jaket Varsity", "en": "Varsity Jacket"}},
 	"top_snelli": {"slot": "top", "price_c": 600, "color": Color("fbfbfb"), "name": {"id": "Jas Lab / Snelli", "en": "Lab Coat"}},
 	"top_hoodie_gold": {"slot": "top", "price_d": 120, "color": Color("ffc83d"), "hood": true, "premium": true, "name": {"id": "Hoodie Sigma Emas", "en": "Golden Sigma Hoodie"}},
+	# ITK expo 2026 limited: only a booth gift code (Settings > Kode Hadiah) unlocks it. Never sold; cosmetic only.
+	"top_itk_pdh": {"slot": "top", "limited": true, "color": Color("1b2440"), "name": {"id": "Seragam PDH ITK (Limited)", "en": "ITK PDH Uniform (Limited)"}},
 	# NPC-only wardrobe (never sold; "npc" keeps them out of the shop).
 	"top_pns": {"slot": "top", "npc": true, "color": Color("c3a46b"), "name": {"id": "Seragam Staf", "en": "Staff Uniform"}},
 	"top_daster": {"slot": "top", "npc": true, "color": Color("e85d75"), "pattern": "batik", "name": {"id": "Daster", "en": "House Dress"}},
@@ -229,6 +231,8 @@ const ITEMS := {
 	"aura_none": {"slot": "aura", "price_c": 0, "name": {"id": "Tanpa Aura", "en": "No Aura"}},
 	"aura_sigma": {"slot": "aura", "price_d": 200, "premium": true, "name": {"id": "Aura Sigma", "en": "Sigma Aura"}},
 }
+## The ITK limited outfit granted by a booth gift code (see RedeemCodes).
+const ITK_LIMITED_ITEM := "top_itk_pdh"
 const DEFAULT_LOOK := {
 	"skin": 1, "hair": "hair_short", "hair_color": 0, "top": "top_almamater",
 	"head": "head_none", "face": "face_none", "back": "back_none", "aura": "aura_none",

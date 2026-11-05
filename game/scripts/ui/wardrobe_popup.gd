@@ -51,4 +51,11 @@ func _refresh() -> void:
 			main.world.player.hop()
 			_refresh(), 24)
 		Kit.plain(b)
-		list.add_child(b)
+		if it.get("limited", false):
+			var row := Kit.hbox(8)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(b)
+			row.add_child(Kit.chip("LIMITED ITK", Color("1b2440"), Color("f4b758"), 18, "star"))
+			list.add_child(row)
+		else:
+			list.add_child(b)

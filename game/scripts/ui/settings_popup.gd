@@ -25,6 +25,10 @@ func _init(m: Node, in_game: bool = false) -> void:
 		var pb := Kit.button(Loc.T("Privasi iklan", "Ad privacy choices"), Kit.BLUE, func(): Ads.show_privacy_options(), 22)
 		Kit.set_icon(pb, "lock", 22)
 		body.add_child(pb)
+	var gift := Kit.button(Loc.T("Kode Hadiah", "Gift Code"), Kit.ORANGE, func(): main.open_modal(RedeemPopup.new(main)), 22)
+	gift.name = "GiftCodeButton"
+	Kit.set_icon(gift, "gift", 22)
+	body.add_child(gift)
 	body.add_child(Kit.button(Loc.T("Catatan konten & bantuan", "Content note & support"), Kit.GREEN, func():
 		main.close_top_modal()
 		main.open_modal(ContentNote.new(main)), 22))
@@ -32,7 +36,8 @@ func _init(m: Node, in_game: bool = false) -> void:
 		body.add_child(Kit.button(Loc.T("Simpan & kembali ke judul", "Save & return to title"), Kit.ORANGE, func():
 			Game.save_run()
 			main.goto("title"), 22))
-	body.add_child(Kit.label("Mahasigma Simulator v0.5.0 · Godot 4.7 · Fonts: Fredoka & Nunito (SIL OFL) · SFX: Kenney (CC0) · Musik orisinal", 16, Kit.INK_SOFT, null, HORIZONTAL_ALIGNMENT_CENTER, true))
+	body.add_child(Kit.label("Mahasigma Simulator v%s · Godot" % ProjectSettings.get_setting("application/config/version", "")
+		+ " 4.7 · Fonts: Fredoka & Nunito (SIL OFL) · SFX: Kenney (CC0) · Musik orisinal", 16, Kit.INK_SOFT, null, HORIZONTAL_ALIGNMENT_CENTER, true))
 
 
 func _slider(name: Dictionary, kind: String) -> Control:

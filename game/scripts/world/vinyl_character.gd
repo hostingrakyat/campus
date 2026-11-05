@@ -81,6 +81,8 @@ func build(new_look: Dictionary, new_prodi: String = "IF") -> void:
 		Mat.add(_body, Mat.box(Vector3(0.16, 0.46, 0.06)), Mat.vinyl(Color("f7f4ee")), Vector3(0, 0.72, 0.255))
 	if top_id == "top_snelli":
 		Mat.add(_body, Mat.cyl(0.31, 0.35, 0.34), top_mat, Vector3(0, 0.33, 0))
+	if top_id == D.ITK_LIMITED_ITEM:
+		_build_pdh(top_c)
 	if top_def.get("hood", false):
 		var hood := TorusMesh.new()
 		hood.inner_radius = 0.12
@@ -95,6 +97,10 @@ func build(new_look: Dictionary, new_prodi: String = "IF") -> void:
 		_body.add_child(sh)
 		Mat.add(sh, Mat.capsule(0.085, 0.5), sleeve, Vector3(0, -0.24, 0))
 		Mat.add(sh, Mat.sphere(0.09, 14), skin_mat, Vector3(0, -0.5, 0.01))
+		if top_id == D.ITK_LIMITED_ITEM and sx > 0:
+			# Round blue ITK patch on the left sleeve.
+			Mat.add(sh, Mat.cyl(0.062, 0.062, 0.02, 20), Mat.vinyl(Color("f4b758")), Vector3(0.078, -0.13, 0), Vector3(0, 0, deg_to_rad(90)))
+			Mat.add(sh, Mat.cyl(0.052, 0.052, 0.024, 20), Mat.vinyl(Color("2f86de")), Vector3(0.08, -0.13, 0), Vector3(0, 0, deg_to_rad(90)))
 		if sx < 0:
 			_sh_l = sh
 		else:
@@ -132,6 +138,30 @@ func build(new_look: Dictionary, new_prodi: String = "IF") -> void:
 		_build_aura()
 	_held = null
 	set_pose(pose)
+
+
+## ITK PDH uniform details on the navy torso: pointed collar, button placket, two buttoned chest
+## pockets, the ITK emblem on the left pocket and a white name tag (blurred, unreadable) on the right.
+func _build_pdh(c: Color) -> void:
+	var trim := Mat.vinyl(c.lightened(0.08))
+	var button_mat := Mat.vinyl(Color("d9dce4"), 0.3)
+	for sx in [-1.0, 1.0]:
+		Mat.add(_body, Mat.box(Vector3(0.17, 0.09, 0.03)), trim, Vector3(0.085 * sx, 0.99, 0.225), Vector3(-0.5, 0.0, -0.6 * sx))
+	Mat.add(_body, Mat.box(Vector3(0.05, 0.44, 0.02)), trim, Vector3(0, 0.74, 0.262))
+	for i in 4:
+		Mat.add(_body, Mat.sphere(0.017, 8), button_mat, Vector3(0, 0.9 - i * 0.12, 0.276), Vector3.ZERO, Vector3(1, 1, 0.6), false)
+	for sx in [-1.0, 1.0]:
+		var px: float = 0.135 * sx
+		Mat.add(_body, Mat.box(Vector3(0.12, 0.13, 0.02)), trim, Vector3(px, 0.74, 0.242), Vector3(0, 0.45 * sx, 0))
+		Mat.add(_body, Mat.box(Vector3(0.125, 0.04, 0.026)), trim, Vector3(px, 0.815, 0.244), Vector3(0, 0.45 * sx, 0))
+		Mat.add(_body, Mat.sphere(0.012, 8), button_mat, Vector3(px * 0.98, 0.808, 0.262), Vector3.ZERO, Vector3(1, 1, 0.6), false)
+	# Character's left is +x (it faces +z).
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.085, 0.085)
+	Mat.add(_body, quad, Mat.decal("res://assets/itk/itk_emblem.png"), Vector3(0.137, 0.735, 0.256), Vector3(0, 0.45, 0), Vector3.ONE, false)
+	var tag := QuadMesh.new()
+	tag.size = Vector2(0.12, 0.0375)
+	Mat.add(_body, tag, Mat.decal("res://assets/itk/name_tag.png"), Vector3(-0.13, 0.875, 0.248), Vector3(-0.2, -0.45, 0), Vector3.ONE, false)
 
 
 func _build_hair(hair: String, c: Color) -> void:

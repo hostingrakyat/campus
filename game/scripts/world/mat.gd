@@ -45,6 +45,21 @@ static func unlit(c: Color) -> StandardMaterial3D:
 	return m
 
 
+## Flat picture (badge, name tag) for a QuadMesh; transparent where the PNG is.
+static func decal(path: String) -> StandardMaterial3D:
+	var key := "d" + path
+	if _cache.has(key):
+		return _cache[key]
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = load(path)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	m.alpha_scissor_threshold = 0.4
+	m.roughness = 0.6
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_cache[key] = m
+	return m
+
+
 ## Procedural fabric patterns (flannel checks, batik dots) so outfits need no texture files.
 static func pattern(kind: String, base: Color) -> StandardMaterial3D:
 	var key := "p%s%s" % [kind, base.to_html()]

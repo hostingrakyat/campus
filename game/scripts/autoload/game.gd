@@ -64,6 +64,8 @@ func buy_item(id: String) -> Dictionary:
 	var it: Dictionary = Data.ITEMS[id]
 	if Meta.owns(id):
 		return _r(false, "Sudah punya.", "Already owned.")
+	if it.get("limited", false) or it.get("npc", false) or not (it.has("price_c") or it.has("price_d")):
+		return _r(false, "Barang ini nggak dijual.", "This item is not for sale.")
 	if it.has("price_d"):
 		if Meta.diamonds < it.price_d:
 			return _r(false, "Diamond kurang.", "Not enough diamonds.")
