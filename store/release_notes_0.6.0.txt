@@ -1,0 +1,18 @@
+<en-US>
+- 3 save slots, plus new hair styles and outfits (you asked for these!)
+- New places: the main road now leads to the Beach and the City Market
+- Mini-games get drawn cards and badges
+- Daily reward streak, comeback gift and Invite Friends for Diamonds
+- Interactive tutorial (replay it in Settings) and a language choice
+- Share your ending, update and gift notifications
+- ITK PDH Uniform (Limited) via booth gift codes
+</en-US>
+<id>
+- 3 slot simpanan, plus rambut dan baju baru (sesuai request kalian!)
+- Tempat baru: jalan raya sekarang nyambung ke Pantai dan Pasar Kota
+- Mini-game pakai kartu dan badge bergambar
+- Hadiah harian berantai, hadiah comeback, dan Ajak Teman dapet Diamond
+- Tutorial interaktif (bisa diulang di Pengaturan) dan pilihan bahasa
+- Bagikan ending kamu, notifikasi update dan hadiah
+- Seragam PDH ITK (Limited) lewat kode hadiah booth
+</id>

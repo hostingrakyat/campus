@@ -47,6 +47,7 @@ func _ready() -> void:
 	col.add_child(qrow)
 	row.add_child(col)
 	var done := Kit.compact(Kit.button(Loc.T("Selesai", "Done"), Kit.GREEN, close, 22, 60, false), 16)
+	Tutorial.mark("explore_done", done)
 	done.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(done)
 
@@ -55,6 +56,13 @@ func _ready() -> void:
 	joy.home = Vector2(190, vw.y - 230)
 	joy.zone = Rect2(0, vw.y * 0.3, vw.x * 0.58, vw.y * 0.7)
 	add_child(joy)
+	# Tutorial target: the thumb area of the joystick.
+	var joy_spot := Control.new()
+	joy_spot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	joy_spot.position = joy.home - Vector2(110, 110)
+	joy_spot.size = Vector2(220, 220)
+	add_child(joy_spot)
+	Tutorial.mark("joystick", joy_spot)
 
 	act_btn = Button.new()
 	act_btn.focus_mode = Control.FOCUS_NONE
@@ -129,6 +137,8 @@ func _process(_d: float) -> void:
 		ex.move = Vector2.ZERO
 		return
 	ex.move = joy.value if joy.is_held() else _pad_vector()
+	if ex.move.length() > 0.3:
+		Tutorial.notify("explore_moved")
 
 
 ## Keyboard (WASD / arrows) and the first gamepad's left stick or d-pad.
@@ -240,6 +250,7 @@ func close() -> void:
 		return
 	_closing = true
 	ex.end()
+	Tutorial.notify("explore_closed")
 	Audio.play("close", -8.0)
 	var tw := create_tween()
 	tw.tween_property(self, "modulate:a", 0.0, 0.2)

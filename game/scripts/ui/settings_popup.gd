@@ -25,6 +25,16 @@ func _init(m: Node, in_game: bool = false) -> void:
 		var pb := Kit.button(Loc.T("Privasi iklan", "Ad privacy choices"), Kit.BLUE, func(): Ads.show_privacy_options(), 22)
 		Kit.set_icon(pb, "lock", 22)
 		body.add_child(pb)
+	var invite := Kit.button(Loc.T("Ajak Teman (+Diamond)", "Invite Friends (+Diamonds)"), Kit.PINK, func(): main.open_modal(InvitePopup.new(main)), 22)
+	invite.name = "InviteButton"
+	Kit.set_icon(invite, "user-plus", 22)
+	body.add_child(invite)
+	var tut := Kit.button(Loc.T("Ulangi Tutorial", "Replay Tutorial"), Kit.BLUE, func():
+		Tutorial.restart()
+		main.close_top_modal(), 22)
+	tut.name = "ReplayTutorial"
+	Kit.set_icon(tut, "rotate-ccw", 22)
+	body.add_child(tut)
 	var gift := Kit.button(Loc.T("Kode Hadiah", "Gift Code"), Kit.ORANGE, func(): main.open_modal(RedeemPopup.new(main)), 22)
 	gift.name = "GiftCodeButton"
 	Kit.set_icon(gift, "gift", 22)

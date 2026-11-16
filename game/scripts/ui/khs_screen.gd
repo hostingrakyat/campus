@@ -12,6 +12,8 @@ func _ready() -> void:
 	w.focus(w.player.position + Vector3(0, 1.0, 0), 7.0, true, 0.13)
 	w.set_time("siang", true)
 	var ips: float = rep.ips
+	if ips >= 3.5:
+		get_tree().create_timer(5.0).timeout.connect(func(): Services.ask_review(true))
 	w.player.say("IPS %.2f%s" % [ips, "!!" if ips >= 3.5 else ("..." if ips < 2.5 else "")], 4.0)
 
 	var pg := page(0.22)

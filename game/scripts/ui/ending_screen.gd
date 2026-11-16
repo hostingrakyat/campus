@@ -99,6 +99,16 @@ func _ready() -> void:
 	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btns.add_child(again)
 	btns.add_child(Kit.button(Loc.T("Galeri", "Gallery"), Kit.PURPLE, func(): main.goto("gallery"), 22, 80))
+	var share := Kit.button(Loc.T("Bagikan", "Share"), Kit.ORANGE, func():
+		Services.share_screen(Loc.main(Loc.T("Ending gw di Mahasigma Simulator: %s (IPK %.2f). Kamu dapet ending apa? %s",
+			"My Mahasigma Simulator ending: %s (GPA %.2f). Which one will you get? %s")) % [Loc.main(e.title), Sim.ipk(s), Services.store_url()]), 22, 80)
+	share.name = "ShareEnding"
+	btns.add_child(share)
+	# Happy moment -> Google Play's own rating popup; scores go to the Play Games leaderboards.
+	Services.submit_score("ipk", int(round(Sim.ipk(s) * 100.0)))
+	Services.submit_score("endings", Meta.endings.size())
+	if graduated:
+		get_tree().create_timer(4.0).timeout.connect(func(): Services.ask_review(true))
 	btns.add_child(Kit.button(Loc.T("Judul", "Title"), Color("8a8398"), func(): main.goto("title"), 22, 80))
 	_intro(pg.head.get_children() + pg.body.get_children(), t, first)
 

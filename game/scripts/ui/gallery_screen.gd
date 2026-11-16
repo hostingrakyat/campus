@@ -21,6 +21,10 @@ func _ready() -> void:
 	main.world.focus(Vector3(0, 0, 2), 22.0, true)
 	var top := top_bar()
 	top.add_child(Kit.button(Loc.T("< Kembali", "< Back"), Color("8a8398"), func(): main.goto("title"), 20))
+	if Services.has_leaderboards():
+		var lb := Kit.button(Loc.T("Leaderboard", "Leaderboard"), Kit.GOLD, func(): Services.show_leaderboard(), 20)
+		Kit.set_icon(lb, "trophy", 20)
+		top.add_child(lb)
 	var pg := page(0.1)
 	var unlocked := Meta.endings.size()
 	pg.head.add_child(Kit.title(Loc.main(Loc.T("Galeri Ending  %d/10", "Endings  %d/10")) % unlocked, 38))

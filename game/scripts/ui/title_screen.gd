@@ -52,7 +52,10 @@ func _ready() -> void:
 	if Game.has_run() and Game.load_run():
 		var s: Dictionary = Game.s
 		v.add_child(Kit.button(Loc.T("Lanjutkan · %s, Semester %d" % [s.name, s.sem], "Continue · %s, Semester %d" % [s.name, s.sem]), Kit.GREEN, func(): main.resume(), 28))
-	v.add_child(Kit.button(Loc.T("Mulai Kuliah Baru", "Start New College Life"), Kit.BLUE, _new_run, 28))
+	var start := Kit.button(Loc.T("Mulai Kuliah Baru", "Start New College Life"), Kit.BLUE, _new_run, 28)
+	start.name = "StartNew"
+	v.add_child(start)
+	Tutorial.mark("start_btn", start)
 	var slots := Kit.button(Loc.T("Slot Simpanan", "Save Slots"), Color("3c6e71"), func(): main.open_modal(SaveSlotsPopup.new(main)), 24)
 	slots.name = "SaveSlots"
 	Kit.set_icon(slots, "save", 26)
@@ -73,6 +76,11 @@ func _ready() -> void:
 	tree_exiting.connect(func(): Loc.mode_changed.disconnect(refresh_lang))
 	v.add_child(lang)
 	Fx.stagger(v, 0.06, 0.25)
+	# Daily reward / comeback gift, once the first-launch language + content note are done.
+	if Meta.settings.get("content_note_seen", false) and DailyRewardPopup.should_open() and not main.get_meta("daily_shown", false):
+		main.set_meta("daily_shown", true)
+		main.open_modal(DailyRewardPopup.new(main))
+	Tutorial.begin_if_needed()
 
 
 func _exit_tree() -> void:
@@ -86,6 +94,7 @@ func _refresh_diamonds() -> void:
 
 ## New run: the current slot if it is empty, else the first empty slot, else ask which slot to overwrite.
 func _new_run() -> void:
+	Tutorial.notify("new_run")
 	if not Game.has_run():
 		main.goto("create")
 		return

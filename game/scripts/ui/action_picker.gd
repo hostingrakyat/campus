@@ -8,7 +8,10 @@ func _init(m: Node, slot: String, current: String) -> void:
 	super(m, Loc.T("Pilih aktivitas · %s" % Data.SLOT_NAMES[slot].id, "Choose activity · %s" % Data.SLOT_NAMES[slot].en))
 	var list := scroll_list(820)
 	for id in Sim.available_actions(Game.s, slot):
-		list.add_child(_option(id, id == current))
+		var opt := _option(id, id == current)
+		list.add_child(opt)
+		if list.get_child_count() == 1:
+			Tutorial.mark("picker_option_0", opt)
 	Fx.stagger(list, 0.03, 0.08)
 
 

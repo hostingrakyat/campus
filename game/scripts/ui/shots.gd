@@ -65,6 +65,25 @@ static func run(main: Node, shot: String, out: String) -> void:
 	match shot:
 		"title":
 			main.goto("title")
+		"lang":
+			main.goto("title")
+			main.open_modal(LanguagePopup.new(main), false)
+		"daily":
+			Meta.settings.erase("daily_last")
+			Meta.settings["daily_streak"] = 0
+			main.goto("title")
+			main.open_modal(DailyRewardPopup.new(main))
+		"invite":
+			main.goto("title")
+			main.open_modal(InvitePopup.new(main))
+		"tutorial_week":
+			Game.new_run("Ayu", "IF", look)
+			Sim.pay_ukt(Game.s, "parents", rng)
+			Sim.set_krs(Game.s, Sim.default_krs(Game.s), {}, rng)
+			Game.s.phase = "week"
+			Tutorial.disabled = false
+			Tutorial.step = 1
+			main.goto("week")
 		"note":
 			main.goto("title")
 			main.open_modal(ContentNote.new(main), false)

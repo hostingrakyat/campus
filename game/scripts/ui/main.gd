@@ -43,11 +43,34 @@ func _ready() -> void:
 	if shot != "":
 		Shots.run(self, shot, _arg("out"))
 		return
+	goto("title")
 	if not Meta.settings.get("content_note_seen", false):
-		goto("title")
-		open_modal(ContentNote.new(self), false)
-	else:
-		goto("title")
+		if not Meta.settings.get("lang_chosen", false):
+			var lang := LanguagePopup.new(self)
+			lang.chosen.connect(func(): open_modal(ContentNote.new(self), false))
+			open_modal(lang, false)
+		else:
+			open_modal(ContentNote.new(self), false)
+	Services.gift_received.connect(func(dia: int, title: Dictionary):
+		var t := Loc.main(title) if not title.is_empty() else Loc.main(Loc.T("Hadiah dari tim Mahasigma", "A gift from the Mahasigma team"))
+		toast("%s: +%d Diamond" % [t, dia], Kit.CYAN, 3.5))
+	Services.update_ready.connect(_offer_update)
+	Services.fetch_gifts()
+	get_tree().create_timer(3.0).timeout.connect(Services.check_update)
+
+
+## A flexible Play update finished downloading: offer a restart to install it.
+func _offer_update() -> void:
+	var box := Kit.panel(Kit.PAPER, 30, 26)
+	box.custom_minimum_size = Vector2(600, 0)
+	var v := Kit.vbox(16)
+	box.add_child(v)
+	v.add_child(Kit.dual(Loc.T("Update baru udah ke-download. Pasang sekarang? Progres kamu aman.", "A new update has downloaded. Install now? Your progress is safe."), 26, Kit.INK, HORIZONTAL_ALIGNMENT_CENTER, true))
+	v.add_child(Kit.button(Loc.T("Pasang update", "Install update"), Kit.GREEN, func():
+		Game.save_run()
+		Services.complete_update()))
+	v.add_child(Kit.button(Loc.T("Nanti aja", "Later"), Color("8a8398"), func(): close_top_modal()))
+	open_modal(box)
 
 
 func _arg(key: String) -> String:
@@ -62,6 +85,7 @@ func goto(name: String, args: Dictionary = {}) -> void:
 	if screen:
 		screen.queue_free()
 	screen_name = name
+	Tutorial.on_screen(name)
 	match name:
 		"title":
 			screen = TitleScreen.new(self)

@@ -1,0 +1,57 @@
+plugins { id 'com.android.library' version '8.6.1' }
+import groovy.json.JsonSlurper
+
+// Mahasigma services: FCM push, local comeback reminders, share sheet, Play In-App Review, Play In-App Updates
+// and (when games_app_id is set) Play Games Services leaderboards. Config: game/config/mobile_services.json.
+def services = new JsonSlurper().parse(file('../../game/config/mobile_services.json'))
+
+// The shared Firebase config stays outside the repo (never committed); its values for this package become the
+// string resources FirebaseInitProvider reads. Without it (or push_enabled false) the AAR builds without Firebase.
+def pushEnabled = services.push_enabled == true
+def firebaseFile = file(System.getenv('MS_GOOGLE_SERVICES') ?: 'C:/xampp2/htdocs/magicauction/ftp/google-services.json')
+def firebase = [:]
+if (pushEnabled && firebaseFile.exists()) {
+    def config = new JsonSlurper().parse(firebaseFile)
+    def client = config.client.find { it.client_info.android_client_info.package_name == 'com.hostingrakyat.mahasigma' }
+    if (client != null) firebase = [
+        google_app_id: client.client_info.mobilesdk_app_id,
+        gcm_defaultSenderId: config.project_info.project_number,
+        google_api_key: client.api_key[0].current_key,
+        google_crash_reporting_api_key: client.api_key[0].current_key,
+        project_id: config.project_info.project_id,
+        google_storage_bucket: config.project_info.storage_bucket ?: '',
+    ]
+}
+// Play Games Services needs its project id in the manifest; without one the SDK stays out of the build.
+def gamesAppId = (services.games_app_id ?: '').toString().trim()
+def hasGames = gamesAppId ==~ /[0-9]{6,}/
+
+android {
+    namespace 'com.hostingrakyat.mahasigma.services'
+    compileSdk 36
+    defaultConfig {
+        minSdk 24
+        consumerProguardFiles 'consumer-rules.pro'
+    }
+    buildFeatures { buildConfig true }
+    defaultConfig.buildConfigField 'boolean', 'HAS_FIREBASE', firebase.isEmpty() ? 'false' : 'true'
+    defaultConfig.buildConfigField 'boolean', 'HAS_GAMES', hasGames ? 'true' : 'false'
+    firebase.each { key, value -> defaultConfig.resValue 'string', key, String.valueOf(value) }
+    if (hasGames) defaultConfig.resValue 'string', 'game_services_project_id', gamesAppId
+    sourceSets { main { manifest.srcFile hasGames ? 'src/games/AndroidManifest.xml' : 'src/main/AndroidManifest.xml' } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    compileOnly files('../../game/android/build/libs/debug/godot-lib.template_debug.aar')
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'com.google.android.play:review:2.0.2'
+    implementation 'com.google.android.play:app-update:2.1.0'
+    if (pushEnabled) implementation 'com.google.firebase:firebase-messaging:25.1.3'
+    else compileOnly 'com.google.firebase:firebase-messaging:25.1.3'
+    if (hasGames) implementation 'com.google.android.gms:play-services-games-v2:21.0.0'
+    else compileOnly 'com.google.android.gms:play-services-games-v2:21.0.0'
+}

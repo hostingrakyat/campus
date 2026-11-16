@@ -8,3 +8,6 @@ build/
 keystore.properties
 
 art/minigame/sheets/
+game/addons/mahasigma_services/bin/*.aar
+native/android/build/
+native/android/.gradle/

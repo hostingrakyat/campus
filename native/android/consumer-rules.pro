@@ -1,0 +1,2 @@
+-keep class com.hostingrakyat.mahasigma.services.MahasigmaServices { *; }
+-keepclassmembers class * { @org.godotengine.godot.plugin.UsedByGodot <methods>; }

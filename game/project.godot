@@ -17,7 +17,7 @@ general/ios/enabled=false
 
 config/name="Mahasigma Simulator"
 config/description="Sigma College Student Simulator"
-config/version="0.5.3"
+config/version="0.6.0"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.98, 0.95, 0.88, 1)
@@ -33,6 +33,8 @@ Game="*res://scripts/autoload/game.gd"
 Ads="*res://scripts/autoload/ads.gd"
 Iap="*res://scripts/autoload/iap.gd"
 Audio="*res://scripts/autoload/audio.gd"
+Services="*res://scripts/autoload/services.gd"
+Tutorial="*res://scripts/autoload/tutorial.gd"
 
 [display]
 
@@ -46,7 +48,7 @@ window/handheld/orientation=1
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/GodotGooglePlayBilling/plugin.cfg", "res://addons/admob/plugin.cfg")
+enabled=PackedStringArray("res://addons/GodotGooglePlayBilling/plugin.cfg", "res://addons/admob/plugin.cfg", "res://addons/mahasigma_services/plugin.cfg")
 
 [gui]
 

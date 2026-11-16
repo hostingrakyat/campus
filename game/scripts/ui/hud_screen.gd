@@ -59,6 +59,7 @@ func _ready() -> void:
 	planner = _page.body
 	go_btn = Kit.button(Loc.T("Jalani Minggu Ini  >", "Live This Week  >"), Kit.GREEN, _run_week, 30, 84)
 	_page.footer.add_child(go_btn)
+	Tutorial.mark("go_btn", go_btn)
 	nav = Kit.hbox(8)
 	_page.footer.add_child(nav)
 	for n in [
@@ -81,6 +82,7 @@ func _ready() -> void:
 	_explore_btn.offset_top = -92
 	_explore_btn.offset_bottom = -20
 	add_child(_explore_btn)
+	Tutorial.mark("explore_btn", _explore_btn)
 	_explore_bob()
 	_build_caption()
 	Game.changed.connect(refresh)
@@ -89,6 +91,8 @@ func _ready() -> void:
 	refresh()
 	_build_planner(true)
 	_first_week_hint()
+	Tutorial.begin_if_needed()
+	Services.start_push()
 
 
 func _exit_tree() -> void:
@@ -293,6 +297,8 @@ func _build_planner(animate: bool = false) -> void:
 	for i in Data.SLOTS.size():
 		var row := _slot_row(i)
 		row.set_meta("slot_row", i)
+		if i == 0:
+			Tutorial.mark("slot_row_0", row)
 		planner.add_child(row)
 	if animate:
 		Fx.stagger(planner, 0.05)
@@ -392,7 +398,9 @@ func _pick(i: int) -> void:
 	if running:
 		return
 	var picker := ActionPicker.new(main, Data.SLOTS[i], plan[i])
+	Tutorial.notify("slot_opened")
 	picker.picked.connect(func(id: String):
+		Tutorial.notify("activity_picked")
 		plan[i] = id
 		main.close_top_modal()
 		_build_planner()
@@ -428,6 +436,7 @@ func _start_explore() -> void:
 	_stats_panel.visible = false
 	_explore = ExploreMode.new(main)
 	add_child(_explore)
+	Tutorial.notify("explore_opened")
 	_explore.closed.connect(_end_explore)
 
 
@@ -452,6 +461,7 @@ func _run_week() -> void:
 	_skip = false
 	Audio.play("week", -4.0)
 	var res := Game.run_week(plan)
+	Tutorial.notify("week_started")
 	var ctx := _ctx()
 	await _page.slide(false)
 	_banner(Loc.main(Loc.T("MINGGU %d", "WEEK %d")) % s.week, Kit.INK, true)
@@ -521,6 +531,7 @@ func _run_week() -> void:
 	refresh()
 	_build_planner(true)
 	_page.slide(true)
+	Tutorial.notify("week_done")
 
 
 ## Runs the activity's mini-game and folds its bonus into the slot's results.
@@ -530,6 +541,7 @@ func _play_minigame(entry: Dictionary, cfg: Dictionary, ctx: Dictionary) -> void
 	var sc: float = await _game.finished
 	_game.queue_free()
 	_game = null
+	Tutorial.notify("minigame_done")
 	var bonus := Game.apply_minigame(entry.action, sc)
 	entry["score"] = sc
 	if bonus.is_empty():
