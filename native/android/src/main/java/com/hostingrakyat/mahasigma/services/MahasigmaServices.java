@@ -105,6 +105,38 @@ public final class MahasigmaServices extends GodotPlugin {
         if (alarms != null && pending != null) alarms.cancel(pending);
     }
 
+    // --- Small HTTPS GET with Android's own TLS stack (Godot's mbedtls fails on some devices) ---------
+
+    /** Fetches a small text file (max 64 KB) and reports {"kind":"fetched","url","code","body"}. */
+    @UsedByGodot public void fetchText(String url) {
+        new Thread(() -> {
+            int code = 0;
+            String body = "";
+            java.net.HttpURLConnection conn = null;
+            try {
+                conn = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                conn.setConnectTimeout(10000);
+                conn.setReadTimeout(10000);
+                conn.setRequestProperty("Cache-Control", "no-cache");
+                code = conn.getResponseCode();
+                if (code == 200) {
+                    java.io.InputStream in = conn.getInputStream();
+                    java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                    byte[] buf = new byte[4096];
+                    int n;
+                    while ((n = in.read(buf)) > 0 && out.size() < 65536) out.write(buf, 0, n);
+                    in.close();
+                    body = out.toString("UTF-8");
+                }
+            } catch (Exception error) {
+                code = -1;
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+            event("fetched", "url", url, "code", code, "body", body);
+        }).start();
+    }
+
     // --- Share -------------------------------------------------------------------------------
 
     /** Android share sheet with a PNG from the game's files dir (Godot's FileProvider) and a message. */

@@ -107,7 +107,10 @@ func fetch_gifts() -> void:
 	var url := String(config.get("gifts_url", ""))
 	if url == "" or OS.has_feature("editor") and not OS.has_environment("MS_FETCH_GIFTS"):
 		return
-	_fetch(url, false)
+	if _plugin:
+		_plugin.fetchText(url)
+	else:
+		_fetch(url, false)
 
 
 ## Some Android CA stores reject the site's newer Let's Encrypt chain; on a TLS failure the request is
@@ -124,6 +127,7 @@ func _fetch(url: String, pinned: bool) -> void:
 		http.set_tls_options(TLSOptions.client(cert))
 	http.request_completed.connect(func(result: int, code: int, _h: PackedStringArray, body: PackedByteArray):
 		http.queue_free()
+		print("[Services] gifts fetch result=%d code=%d pinned=%s" % [result, code, pinned])
 		if result == HTTPRequest.RESULT_SUCCESS and code == 200:
 			claim_gifts(body.get_string_from_utf8(), Time.get_date_string_from_system())
 		elif result == HTTPRequest.RESULT_TLS_HANDSHAKE_ERROR and not pinned:
@@ -233,5 +237,9 @@ func _on_event(json: String) -> void:
 		return
 	if d.get("kind", "") == "update_ready":
 		update_ready.emit()
+	elif d.get("kind", "") == "fetched" and String(d.get("url", "")) == String(config.get("gifts_url", "")):
+		print("[Services] gifts fetch code=%s" % d.get("code", 0))
+		if int(d.get("code", 0)) == 200:
+			claim_gifts(String(d.get("body", "")), Time.get_date_string_from_system())
 	elif d.get("kind", "") == "push":
 		print("[Services] push topic=%s ok=%s" % [d.get("topic", ""), d.get("ok", false)])
