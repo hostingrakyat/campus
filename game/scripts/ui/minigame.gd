@@ -74,9 +74,21 @@ func _ready() -> void:
 	var head := Kit.hbox(10)
 	v.add_child(head)
 	head.add_child(Kit.chip(Loc.main(Loc.T("INTERAKSI", "INTERACT")), Kit.PURPLE, Color.WHITE, 18, "gamepad-2"))
-	var t := Kit.label(Loc.main(cfg.title), 28, Kit.INK, Kit.font_display)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(t)
+	var badge := header_texture(kind)
+	if badge:
+		var tr := TextureRect.new()
+		tr.name = "TitleBadge"
+		tr.texture = badge
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+		tr.custom_minimum_size = Vector2(198, 55)
+		tr.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tr.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		head.add_child(tr)
+	else:
+		var t := Kit.label(Loc.main(cfg.title), 28, Kit.INK, Kit.font_display)
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head.add_child(t)
 	head.add_child(Kit.icon_rect("clock", 22, Kit.INK_SOFT))
 	_time_lbl = Kit.label("", 22, Kit.INK_SOFT, Kit.font_bold)
 	head.add_child(_time_lbl)
@@ -221,6 +233,16 @@ func _spawn_target(good: bool) -> void:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
 	b.set_meta("silent", true)
+	var art := token_texture(pair)
+	if art:
+		# Codex-drawn sticker with the label baked in (ID/EN versions): no text or card style on top.
+		b.flat = true
+		b.icon = art
+		b.expand_icon = true
+		b.custom_minimum_size = Vector2(204, 110)
+		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		_place_target(b, good)
+		return
 	b.text = Loc.main(pair)
 	b.add_theme_font_override("font", Kit.font_bold)
 	b.add_theme_font_size_override("font_size", 24)
@@ -233,6 +255,10 @@ func _spawn_target(good: bool) -> void:
 	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(k, Kit.INK if good else Color.WHITE)
 	b.custom_minimum_size = Vector2(170, 92)
+	_place_target(b, good)
+
+
+func _place_target(b: Button, good: bool) -> void:
 	add_child(b)
 	var vw := get_viewport_rect().size
 	var bottom := _panel.get_global_rect().position.y - 110.0
@@ -251,6 +277,28 @@ func _spawn_target(good: bool) -> void:
 	life.tween_callback(func():
 		_targets.erase(b)
 		b.queue_free())
+
+
+const TOKEN_DIR := "res://assets/minigame/tokens/"
+const HEADER_DIR := "res://assets/minigame/headers/"
+
+
+## File key of a catch item: its English text in snake_case ("Lecturer DM" -> lecturer_dm).
+static func token_key(pair: Dictionary) -> String:
+	var re := RegEx.create_from_string("[^a-z0-9]+")
+	return re.sub(String(pair.get("en", "")).to_lower(), "_", true).strip_edges().trim_prefix("_").trim_suffix("_")
+
+
+## Drawn token for a catch item in the main language, or null (falls back to the text pill).
+static func token_texture(pair: Dictionary) -> Texture2D:
+	var path := "%s%s_%s.png" % [TOKEN_DIR, token_key(pair), Loc.main_lang()]
+	return load(path) if ResourceLoader.exists(path) else null
+
+
+## Title badge for a mini-game kind in the main language, or null.
+static func header_texture(game_kind: String) -> Texture2D:
+	var path := "%s%s_%s.png" % [HEADER_DIR, game_kind, Loc.main_lang()]
+	return load(path) if ResourceLoader.exists(path) else null
 
 
 func _hit(b: Button) -> void:

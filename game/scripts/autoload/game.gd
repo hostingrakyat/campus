@@ -3,20 +3,76 @@ extends Node
 
 signal changed
 
-const SAVE_PATH := "user://run.json"
+## Three save slots (players asked for "save-savean" in a Play review). The slot in use is kept in
+## Meta.settings.slot; the pre-0.6 single save (user://run.json) moves into slot 1 on first launch.
+const SLOT_COUNT := 3
+const LEGACY_PATH := "user://run.json"
 
 var s: Dictionary = {}
 var rng := RandomNumberGenerator.new()
 var last_report: Dictionary = {}
 var pending_notes: Array = []
+var slot := 1
 
 
 func _ready() -> void:
 	rng.randomize()
+	_migrate_legacy()
+	slot = clampi(int(Meta.settings.get("slot", 1)), 1, SLOT_COUNT)
+	# The slot in use was emptied (ending, delete): fall back to a slot that still has a run.
+	if not has_run():
+		for i in range(1, SLOT_COUNT + 1):
+			if FileAccess.file_exists(slot_path(i)):
+				slot = i
+				break
+
+
+static func slot_path(i: int) -> String:
+	return "user://run_%d.json" % i
+
+
+## Path of the slot in use (tests back it up and restore it).
+func save_path() -> String:
+	return slot_path(slot)
+
+
+func _migrate_legacy() -> void:
+	if FileAccess.file_exists(LEGACY_PATH) and not FileAccess.file_exists(slot_path(1)):
+		DirAccess.rename_absolute(ProjectSettings.globalize_path(LEGACY_PATH), ProjectSettings.globalize_path(slot_path(1)))
+
+
+func use_slot(i: int) -> void:
+	slot = clampi(i, 1, SLOT_COUNT)
+	s = {}
+	Meta.settings.slot = slot
+	Meta.save_meta()
+
+
+## Summary of a slot for the slot picker, or {} when it is empty or unreadable.
+func slot_info(i: int) -> Dictionary:
+	var d := _read(slot_path(i))
+	if d.is_empty():
+		return {}
+	return {"name": str(d.get("name", "?")), "prodi": str(d.get("prodi", "")), "sem": int(d.get("sem", 1)), "week": int(d.get("week", 1))}
+
+
+## First empty slot, or 0 when all are full.
+func free_slot() -> int:
+	for i in range(1, SLOT_COUNT + 1):
+		if not FileAccess.file_exists(slot_path(i)):
+			return i
+	return 0
+
+
+func delete_slot(i: int) -> void:
+	if FileAccess.file_exists(slot_path(i)):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(slot_path(i)))
+	if i == slot:
+		s = {}
 
 
 func has_run() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+	return FileAccess.file_exists(save_path())
 
 
 func new_run(player_name: String, prodi: String, look: Dictionary, carry_coins: int = 0) -> void:
@@ -30,27 +86,40 @@ func new_run(player_name: String, prodi: String, look: Dictionary, carry_coins: 
 
 
 func load_run() -> bool:
-	if not has_run():
-		return false
-	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
-	var d: Variant = JSON.parse_string(f.get_as_text())
-	if not (d is Dictionary) or d.get("v", 0) != 1:
+	var d := _read(save_path())
+	if d.is_empty():
 		return false
 	s = d
 	changed.emit()
 	return true
 
 
+func _read(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return {}
+	var d: Variant = JSON.parse_string(f.get_as_text())
+	if not (d is Dictionary) or d.get("v", 0) != 1:
+		return {}
+	return d
+
+
 func save_run() -> void:
 	if s.is_empty() or s.phase == "ending":
 		return
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(save_path(), FileAccess.WRITE)
+	if f == null:
+		push_warning("run save failed: %s" % FileAccess.get_open_error())
+		return
 	f.store_string(JSON.stringify(s))
 
 
+## Removes the save file of the slot in use but keeps `s` (the ending screen still reads it).
 func clear_run() -> void:
-	if has_run():
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+	if FileAccess.file_exists(save_path()):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path()))
 
 
 func touch() -> void:
@@ -190,7 +259,7 @@ func explore_state() -> Dictionary:
 	return st
 
 
-## Rewards found while exploring. kind: coin | diamond | chat | cat | jajan | buku | goal.
+## Rewards found while exploring. kind: coin | diamond | chat | cat | jajan | buku | goal | kelapa | bakso | sunset | pasir | fotokopi.
 ## Returns the fx applied ({} when already claimed this week).
 func explore_reward(kind: String, id: String = "") -> Dictionary:
 	var st := explore_state()
@@ -227,6 +296,21 @@ func explore_reward(kind: String, id: String = "") -> Dictionary:
 					fx = {"knowledge": 0.2} if Sim.has_classes(s) else {"mental": 1}
 				"goal":
 					fx = {"mental": 2}
+				# 0.6.0 connected areas (Areas): beach and city market.
+				"kelapa":
+					if s.coins < 12:
+						return {}
+					fx = {"coins": -12, "energy": 4, "mental": 3}
+				"bakso":
+					if s.coins < 15:
+						return {}
+					fx = {"coins": -15, "energy": 6, "mental": 1}
+				"sunset":
+					fx = {"mental": 5}
+				"pasir":
+					fx = {"mental": 2}
+				"fotokopi":
+					fx = {"knowledge": 0.2} if Sim.has_classes(s) else {"mental": 1}
 			st.done.append(kind)
 	for k in fx:
 		Sim._apply_fx(s, k, fx[k])

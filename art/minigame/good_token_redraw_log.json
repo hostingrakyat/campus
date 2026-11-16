@@ -1,0 +1,31 @@
+{
+  "image_gen_calls": 4,
+  "tool": "built-in image_gen",
+  "reference": "game/assets/minigame/tokens/sheep_en.png",
+  "calls": [
+    {
+      "file": "funny_meme_id.png",
+      "prompt": "Use case: precise-object-edit. Asset: one Mahasigma good catch-token card. Input 1 sheep_en.png is the authoritative style reference; input 2 funny_meme_id.png is the subject and exact text reference. Redraw ONE complete horizontal rounded sticker card with the same framing/proportions and chunky cute vinyl cartoon style as sheep_en. Card aspect ratio exactly 340:184. Warm cream #fff3c4 card face, thick golden #f5b82e border, rounded corners. Keep clean dark plum chunky Fredoka-like lettering, left 40% cute purple smartphone with a laughing yellow face on its blue screen, right 60% large baked-in text EXACTLY \"Meme lucu\" (capital M, lowercase rest), wrapping after Meme. Text must be spelled M-e-m-e l-u-c-u with no extra punctuation. Match sheep reference border thickness, corner radius, bold plum outlines, subtle soft shading, icon scale, lettering weight. Entire card fully visible front-on, fills almost all canvas, no cropped edges. True alpha transparency everywhere outside the card, including rounded corners; no backdrop, glow or extraneous marks. All text and art generated together. Do not add labels, logos or watermarks. Output one landscape card, not a sheet.",
+      "source": "C:\\Users\\Riovan Roring\\.codex\\generated_images\\01a1e2cd-0d92-7b60-8ad4-eb4a4e3f0e0c\\exec-5ec20402-7b7d-4ef4-a376-ac9f872d5b06.png",
+      "call": 1
+    },
+    {
+      "file": "funny_meme_en.png",
+      "prompt": "Use case: precise-object-edit. Asset: one Mahasigma good catch-token card. Input 1 sheep_en.png is the authoritative style reference; input 2 funny_meme_en.png is the subject and exact text reference. Redraw ONE complete horizontal rounded sticker card with the same framing/proportions and chunky cute vinyl cartoon style as sheep_en. Card aspect ratio exactly 340:184. Warm cream #fff3c4 card face, thick golden #f5b82e border, rounded corners. Keep clean dark plum chunky Fredoka-like lettering, left 40% cute purple smartphone with a laughing yellow face on its blue screen, right 60% large baked-in text EXACTLY \"Funny meme\" (capital F, lowercase rest), wrapping after Funny. Text must be spelled F-u-n-n-y m-e-m-e with no extra punctuation. Match sheep reference border thickness, corner radius, bold plum outlines, subtle soft shading, icon scale, lettering weight. Entire card fully visible front-on, fills almost all canvas, no cropped edges. True alpha transparency everywhere outside the card, including rounded corners; no backdrop, glow or extraneous marks. All text and art generated together. Do not add labels, logos or watermarks. Output one landscape card, not a sheet.",
+      "source": "C:\\Users\\Riovan Roring\\.codex\\generated_images\\01a1e2cd-0d92-7b60-8ad4-eb4a4e3f0e0c\\exec-d3e74b75-7359-47e7-bb0d-97c70ebd7c03.png",
+      "call": 2
+    },
+    {
+      "file": "cat_video_id.png",
+      "prompt": "Use case: precise-object-edit. Asset: one Mahasigma good catch-token card. Input 1 sheep_en.png is the authoritative style reference; input 2 cat_video_id.png is the subject and exact text reference. Redraw ONE complete horizontal rounded sticker card with the same framing/proportions and chunky cute vinyl cartoon style as sheep_en. Card aspect ratio exactly 340:184. Warm cream #fff3c4 card face, thick golden #f5b82e border, rounded corners. Keep clean dark plum chunky Fredoka-like lettering, left 40% cute purple smartphone showing a smiling orange-and-white cat raising its pink-padded paw, small video play bar on phone screen, right 60% large baked-in text EXACTLY \"Video kucing\" (capital V, lowercase rest), wrapping after Video. Text must be spelled V-i-d-e-o k-u-c-i-n-g with no extra punctuation. Match sheep reference border thickness, corner radius, bold plum outlines, subtle soft shading, icon scale, lettering weight. Entire card fully visible front-on, fills almost all canvas, no cropped edges. True alpha transparency everywhere outside the card, including rounded corners; no backdrop, glow or extraneous marks. All text and art generated together. Do not add labels, logos or watermarks. Output one landscape card, not a sheet.",
+      "source": "C:\\Users\\Riovan Roring\\.codex\\generated_images\\01a1e2cd-0d92-7b60-8ad4-eb4a4e3f0e0c\\exec-1aaf121f-3428-47ff-a508-233de5dd2d8e.png",
+      "call": 3
+    },
+    {
+      "file": "cat_video_en.png",
+      "prompt": "Use case: precise-object-edit. Asset: one Mahasigma good catch-token card. Input 1 sheep_en.png is the authoritative style reference; input 2 cat_video_en.png is the subject and exact text reference. Redraw ONE complete horizontal rounded sticker card with the same framing/proportions and chunky cute vinyl cartoon style as sheep_en. Card aspect ratio exactly 340:184. Warm cream #fff3c4 card face, thick golden #f5b82e border, rounded corners. Keep clean dark plum chunky Fredoka-like lettering, left 40% cute purple smartphone showing a smiling orange-and-white cat raising its pink-padded paw, small video play bar on phone screen, right 60% large baked-in text EXACTLY \"Cat video\" (capital C, lowercase rest), wrapping after Cat. Text must be spelled C-a-t v-i-d-e-o with no extra punctuation. Match sheep reference border thickness, corner radius, bold plum outlines, subtle soft shading, icon scale, lettering weight. Entire card fully visible front-on, fills almost all canvas, no cropped edges. True alpha transparency everywhere outside the card, including rounded corners; no backdrop, glow or extraneous marks. All text and art generated together. Do not add labels, logos or watermarks. Output one landscape card, not a sheet.",
+      "source": "C:\\Users\\Riovan Roring\\.codex\\generated_images\\01a1e2cd-0d92-7b60-8ad4-eb4a4e3f0e0c\\exec-f62194a3-82e4-400c-886d-e517837482e9.png",
+      "call": 4
+    }
+  ]
+}

@@ -68,8 +68,8 @@ func _set_tab(key: String) -> void:
 			grid.columns = 3
 			grid.add_theme_constant_override("h_separation", 10)
 			grid.add_theme_constant_override("v_separation", 10)
-			for id in ["hair_short", "hair_fringe", "hair_long", "hair_hijab", "hair_buzz", "hair_curly"]:
-				if Meta.owns(id):
+			for id in Data.ITEMS:
+				if Data.ITEMS[id].slot == "hair" and not Data.ITEMS[id].get("npc", false) and Meta.owns(id):
 					grid.add_child(_item_btn(id))
 			opts_box.add_child(grid)
 			opts_box.add_child(_swatches(Data.HAIR_COLORS, "hair_color"))

@@ -5,9 +5,11 @@ extends Node3D
 
 signal near_changed(item: Dictionary)
 signal acted(item: Dictionary, result: Dictionary)
+signal area_changed(area_id: String)
 
 const BOUNDS := Rect2(-16.6, -13.6, 33.2, 28.8)
 const RADIUS := 0.35
+const AREA_COINS_PER_WEEK := 3
 ## White football with 12 dark patches on the icosahedron directions (model space, so they roll along).
 const BALL_SHADER := """
 shader_type spatial;
@@ -73,6 +75,9 @@ var items: Array = []
 var near: Dictionary = {}
 
 var _rects: Array = []
+## Which connected place the player is walking in (see Areas): kampus, pantai or pasar.
+var area := Areas.KAMPUS
+var _areas: Dictionary = {}
 var _circles: Array = []
 var _marker: Node3D
 var _ball: Node3D
@@ -95,6 +100,9 @@ func _init(w: CampusWorld) -> void:
 	_fwd = -Vector3(sin(yaw), 0, cos(yaw))
 	_right = Vector3(cos(yaw), 0, -sin(yaw))
 	_build_obstacles()
+	_areas = Areas.build(w)
+	_rects.append_array(_areas.rects)
+	_circles.append_array(_areas.circles)
 
 
 func _ready() -> void:
@@ -144,6 +152,10 @@ func begin() -> void:
 
 
 func end() -> void:
+	if area != Areas.KAMPUS:
+		area = Areas.KAMPUS
+		player.teleport(Areas.AREAS[Areas.KAMPUS].spawn)
+		area_changed.emit(area)
 	active = false
 	visible = false
 	move = Vector2.ZERO
@@ -229,7 +241,8 @@ func interact() -> Dictionary:
 			var n: VinylChar = it.node
 			n.teleport(n.position)
 			n.face_point(player.position)
-			var line: Dictionary = CHATTER[randi() % CHATTER.size()]
+			var lines: Array = it.get("lines", CHATTER)
+			var line: Dictionary = lines[randi() % lines.size()]
 			n.say(Loc.main(line), 3.0)
 			n.play("talk")
 			_after(1.4, func():
@@ -272,6 +285,29 @@ func interact() -> Dictionary:
 		"door":
 			out.open = it.open
 			Audio.play("open", -6.0)
+		"travel":
+			out.travel = it.to
+			travel(it.to)
+			out.line = Areas.area_name(it.to)
+		"kelapa", "bakso":
+			out.fx = Game.explore_reward(it.kind)
+			if out.fx.is_empty():
+				out.line = Loc.T("Udah jajan di sini minggu ini (atau koin nggak cukup).", "Already had one this week (or not enough coins).")
+			else:
+				out.line = Loc.T("Es kelapa muda, seger parah!", "Young coconut ice, so refreshing!") if it.kind == "kelapa" else Loc.T("Bakso urat + sambel. Kenyang.", "Bakso with chili. Full.")
+				player.hold("cup")
+				_after(2.0, func(): player.hold(""))
+				Audio.play("spend", -6.0)
+		"sunset", "pasir", "fotokopi":
+			out.fx = Game.explore_reward(it.kind)
+			var said := {
+				"sunset": Loc.T("Langit oren, angin sepoi. Pikiran adem.", "Orange sky, soft breeze. Mind at peace."),
+				"pasir": Loc.T("Istana pasirnya berdiri lagi. Puas!", "The sandcastle stands again. Satisfying!"),
+				"fotokopi": Loc.T("Materi kuliah ke-print rapi.", "Lecture notes printed neatly."),
+			}
+			out.line = said[it.kind] if not out.fx.is_empty() else Loc.T("Udah minggu ini. Balik lagi minggu depan!", "Done this week. Come back next week!")
+			player.play("read" if it.kind == "fotokopi" else "wave")
+			_after(1.6, func(): player.play("idle"))
 	acted.emit(it, out)
 	return out
 
@@ -351,8 +387,9 @@ func _collide(p: Vector3, r: float) -> Vector3:
 				var n := d.normalized() if d.length() > 0.001 else Vector2(1, 0)
 				p.x = c.x + n.x * min_d
 				p.z = c.y + n.y * min_d
-	p.x = clampf(p.x, BOUNDS.position.x, BOUNDS.end.x)
-	p.z = clampf(p.z, BOUNDS.position.y, BOUNDS.end.y)
+	var b := Areas.bounds(area)
+	p.x = clampf(p.x, b.position.x, b.end.x)
+	p.z = clampf(p.z, b.position.y, b.end.y)
 	p.y = 0.0
 	return p
 
@@ -378,6 +415,11 @@ func _spawn_pickups() -> void:
 			items.append({"id": "npc_%d" % n.get_instance_id(), "kind": "npc", "node": n, "moving": true, "interact": true, "label": Loc.T("Ngobrol", "Chat"), "r": 1.5, "h": 2.5})
 		items.append({"id": "cat", "kind": "cat", "node": _cat, "moving": true, "interact": true, "label": Loc.T("Elus kucing", "Pet the cat"), "r": 1.4, "h": 1.2})
 		items.append({"id": "ball", "kind": "ball", "node": _ball, "moving": true, "interact": true, "label": Loc.T("Tendang bola", "Kick the ball"), "r": 1.2, "h": 1.0})
+		for it in _areas.get("items", []):
+			var copy: Dictionary = it.duplicate()
+			if not copy.has("node"):
+				copy.node = self
+			items.append(copy)
 	var st := Game.explore_state()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(st.wk) * 7919 + hash(Game.s.get("name", ""))
@@ -393,9 +435,42 @@ func _spawn_pickups() -> void:
 			continue
 		var pos: Vector3 = COIN_SPOTS[idx[i]]
 		items.append({"id": id, "kind": "coin", "pos": pos, "node": _coin(pos), "temp": true})
+	# Each connected area hides a few coins of its own every week.
+	for aid in [Areas.PANTAI, Areas.PASAR]:
+		var a: Dictionary = Areas.AREAS[aid]
+		var spots: Array = a.coins
+		var order: Array = range(spots.size())
+		for k in range(order.size() - 1, 0, -1):
+			var j := rng.randi() % (k + 1)
+			var t: int = order[k]
+			order[k] = order[j]
+			order[j] = t
+		for i in AREA_COINS_PER_WEEK:
+			var id := "%s_c%d" % [aid, order[i]]
+			if id in st.coins:
+				continue
+			var pos: Vector3 = a.origin + spots[order[i]]
+			items.append({"id": id, "kind": "coin", "pos": pos, "node": _coin(pos), "temp": true})
 	if int(st.dia_sem) != int(Game.s.sem):
-		var pos: Vector3 = DIAMOND_SPOTS[absi(int(Game.s.sem) * 3 + hash(Game.s.get("name", ""))) % DIAMOND_SPOTS.size()]
+		var all_spots: Array = DIAMOND_SPOTS.duplicate()
+		for aid in [Areas.PANTAI, Areas.PASAR]:
+			all_spots.append(Areas.AREAS[aid].origin + Areas.AREAS[aid].diamond)
+		var pos: Vector3 = all_spots[absi(int(Game.s.sem) * 3 + hash(Game.s.get("name", ""))) % all_spots.size()]
 		items.append({"id": "diamond", "kind": "diamond", "pos": pos, "node": _diamond(pos), "temp": true})
+
+
+## Walks the player to another connected place (Areas): instant cut, camera snaps to the new area.
+func travel(to: String) -> void:
+	var from := area
+	area = to if Areas.AREAS.has(to) else Areas.KAMPUS
+	var spawn: Vector3 = Areas.AREAS[area].spawn
+	if area == Areas.KAMPUS and Areas.CAMPUS_EXITS.has(from):
+		var exit: Vector3 = Areas.CAMPUS_EXITS[from]
+		spawn = Vector3(exit.x - signf(exit.x) * 1.6, 0, 13.0)
+	player.teleport(spawn)
+	world.follow(9.0, 0.5, true)
+	_update_near(true)
+	area_changed.emit(area)
 
 
 func _pickup_check() -> void:

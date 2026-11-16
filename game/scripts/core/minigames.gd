@@ -128,7 +128,7 @@ const CATCH := {
 		"bad": [{"id": "Ngantuk", "en": "Drowsy"}, {"id": "Notif grup", "en": "Group chat"}],
 		"hint": {"id": "Catat poin penting dosen! Jangan ketuk gangguan.", "en": "Note the key points! Don't tap the distractions."}},
 	"belajar": {"good": [{"id": "Definisi", "en": "Definition"}, {"id": "Contoh soal", "en": "Practice Q"}, {"id": "Rumus", "en": "Formula"}],
-		"bad": [{"id": "TikTok", "en": "TikTok"}, {"id": "Flash sale", "en": "Flash sale"}],
+		"bad": [{"id": "Video Pendek", "en": "Short Video"}, {"id": "Flash sale", "en": "Flash sale"}],
 		"hint": {"id": "Tangkap kartu materi, cuekin distraksi!", "en": "Grab the study cards, ignore distractions!"}},
 	"tidur": {"good": [{"id": "Domba", "en": "Sheep"}, {"id": "Domba", "en": "Sheep"}, {"id": "Bantal", "en": "Pillow"}],
 		"bad": [{"id": "Alarm", "en": "Alarm"}, {"id": "Notif dosen", "en": "Lecturer DM"}],

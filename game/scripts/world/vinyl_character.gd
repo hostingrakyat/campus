@@ -89,7 +89,11 @@ func build(new_look: Dictionary, new_prodi: String = "IF") -> void:
 		hood.outer_radius = 0.3
 		Mat.add(_body, hood, Mat.vinyl(top_c.darkened(0.08)), Vector3(0, 1.0, -0.12), Vector3(deg_to_rad(70), 0, 0))
 	# Arms.
-	var sleeve: Material = Mat.vinyl(Color("f7f4ee")) if top_id == "top_varsity" else top_mat
+	var sleeve: Material = top_mat
+	if top_id == "top_varsity":
+		sleeve = Mat.vinyl(Color("f7f4ee"))
+	elif top_def.has("sleeve"):
+		sleeve = Mat.vinyl(top_def.sleeve)
 	for sx in [-1.0, 1.0]:
 		var sh := Node3D.new()
 		sh.position = Vector3(0.33 * sx, 0.96, 0)
@@ -191,6 +195,41 @@ func _build_hair(hair: String, c: Color) -> void:
 				if p.z > 0.25:
 					p.y += 0.12
 				Mat.add(_head, Mat.sphere(0.2, 12), m, p)
+		"hair_ponytail":
+			Mat.add(_head, cap, m, Vector3(0, 0.02, -0.02), Vector3(-0.3, 0, 0))
+			_hair_back(m)
+			# High ponytail swinging out to the side so it reads from the front too.
+			Mat.add(_head, Mat.sphere(0.075, 10), Mat.vinyl(Color("ff5a4e")), Vector3(0.22, 0.36, -0.42))
+			Mat.add(_head, Mat.capsule(0.14, 0.7), m, Vector3(0.48, 0.05, -0.42), Vector3(0.2, 0, 0.75))
+		"hair_bob":
+			Mat.add(_head, cap, m, Vector3(0, 0.02, -0.02), Vector3(-0.3, 0, 0))
+			_hair_back(m)
+			for sx in [-1.0, 1.0]:
+				Mat.add(_head, Mat.sphere(0.26, 18), m, Vector3(0.43 * sx, -0.16, -0.04), Vector3.ZERO, Vector3(0.55, 1.2, 1.05))
+			Mat.add(_head, Mat.sphere(0.28, 18), m, Vector3(0.0, 0.25, 0.3), Vector3(0.5, 0, 0), Vector3(1.5, 0.4, 0.6))
+		"hair_bun":
+			Mat.add(_head, cap, m, Vector3(0, 0.03, -0.02), Vector3(-0.35, 0, 0))
+			_hair_back(m)
+			Mat.add(_head, Mat.sphere(0.2, 18), m, Vector3(0, 0.58, -0.08))
+		"hair_twintail":
+			Mat.add(_head, cap, m, Vector3(0, 0.02, -0.02), Vector3(-0.3, 0, 0))
+			_hair_back(m)
+			for sx in [-1.0, 1.0]:
+				Mat.add(_head, Mat.sphere(0.06, 10), Mat.vinyl(Color("ffc83d")), Vector3(0.46 * sx, 0.16, -0.12))
+				Mat.add(_head, Mat.capsule(0.12, 0.55), m, Vector3(0.56 * sx, -0.1, -0.16), Vector3(0, 0, 0.28 * sx))
+		"hair_spiky":
+			Mat.add(_head, cap, m, Vector3(0, 0.04, -0.02), Vector3(-0.42, 0, 0), Vector3(1, 1.08, 1))
+			_hair_back(m)
+			for i in 7:
+				var a := -0.9 + i * 0.3
+				var spike := Mat.cyl(0.0, 0.16, 0.46, 10)
+				Mat.add(_head, spike, m, Vector3(sin(a) * 0.4, 0.62 - absf(a) * 0.2, 0.05), Vector3(0.3, 0, -a * 0.9))
+		"hair_mohawk":
+			var thin := Mat.hemi(0.512, 28)
+			Mat.add(_head, thin, m, Vector3(0, 0.0, -0.01), Vector3(-0.22, 0, 0))
+			for i in 6:
+				var z := 0.32 - i * 0.14
+				Mat.add(_head, Mat.cyl(0.0, 0.09, 0.3, 10), m, Vector3(0, 0.56 - absf(z - 0.0) * 0.12, z), Vector3(-z * 0.6, 0, 0))
 		"hair_hijab":
 			var hij := Mat.vinyl(c.lightened(0.15) if c.v < 0.3 else c, 0.55)
 			Mat.add(_head, Mat.sphere(0.565, 32), hij, Vector3(0, 0.04, -0.13), Vector3.ZERO, Vector3(1.0, 1.02, 0.82))

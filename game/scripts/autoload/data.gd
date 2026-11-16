@@ -200,6 +200,13 @@ const ITEMS := {
 	"hair_hijab": {"slot": "hair", "price_c": 0, "name": {"id": "Hijab", "en": "Hijab"}},
 	"hair_buzz": {"slot": "hair", "price_c": 0, "name": {"id": "Cepak", "en": "Buzz Cut"}},
 	"hair_curly": {"slot": "hair", "price_c": 250, "name": {"id": "Rambut Keriting", "en": "Curly Hair"}},
+	# 0.6.0: more hair, asked for in a Play review ("tambahin rambut baju").
+	"hair_ponytail": {"slot": "hair", "price_c": 0, "name": {"id": "Kuncir Kuda", "en": "Ponytail"}},
+	"hair_bob": {"slot": "hair", "price_c": 0, "name": {"id": "Rambut Bob", "en": "Bob Cut"}},
+	"hair_bun": {"slot": "hair", "price_c": 300, "name": {"id": "Rambut Cepol", "en": "Top Bun"}},
+	"hair_twintail": {"slot": "hair", "price_c": 350, "name": {"id": "Kuncir Dua", "en": "Twin Tails"}},
+	"hair_spiky": {"slot": "hair", "price_c": 400, "name": {"id": "Rambut Jabrik", "en": "Spiky Hair"}},
+	"hair_mohawk": {"slot": "hair", "price_d": 60, "premium": true, "name": {"id": "Mohawk Sigma", "en": "Sigma Mohawk"}},
 	"top_tee": {"slot": "top", "price_c": 0, "color": Color("f4f1ea"), "name": {"id": "Kaos Polos", "en": "Plain Tee"}},
 	"top_almamater": {"slot": "top", "price_c": 0, "color": Color("2f6bff"), "almamater": true, "name": {"id": "Jaket Almamater", "en": "Campus Jacket"}},
 	"top_flanel": {"slot": "top", "price_c": 450, "color": Color("c8423b"), "pattern": "flanel", "name": {"id": "Kemeja Flanel", "en": "Flannel Shirt"}},
@@ -207,6 +214,14 @@ const ITEMS := {
 	"top_batik": {"slot": "top", "price_c": 900, "color": Color("8a5a2b"), "pattern": "batik", "name": {"id": "Kemeja Batik", "en": "Batik Shirt"}},
 	"top_varsity": {"slot": "top", "price_c": 1200, "color": Color("1d2a4d"), "name": {"id": "Jaket Varsity", "en": "Varsity Jacket"}},
 	"top_snelli": {"slot": "top", "price_c": 600, "color": Color("fbfbfb"), "name": {"id": "Jas Lab / Snelli", "en": "Lab Coat"}},
+	# 0.6.0 outfits.
+	"top_ospek": {"slot": "top", "price_c": 200, "color": Color("fbfbfb"), "name": {"id": "Kemeja Putih Ospek", "en": "Orientation White Shirt"}},
+	"top_kotak": {"slot": "top", "price_c": 450, "color": Color("2f6bff"), "pattern": "flanel", "name": {"id": "Kemeja Kotak Biru", "en": "Blue Plaid Shirt"}},
+	"top_sweater": {"slot": "top", "price_c": 500, "color": Color("e8d5b0"), "name": {"id": "Sweater Rajut", "en": "Knit Sweater"}},
+	"top_jersey": {"slot": "top", "price_c": 550, "color": Color("e53b3b"), "sleeve": Color("f7f4ee"), "name": {"id": "Jersey Futsal", "en": "Futsal Jersey"}},
+	"top_denim": {"slot": "top", "price_c": 650, "color": Color("3b6ea5"), "name": {"id": "Jaket Denim", "en": "Denim Jacket"}},
+	"top_hoodie_hitam": {"slot": "top", "price_c": 650, "color": Color("2a2733"), "hood": true, "name": {"id": "Hoodie Hitam", "en": "Black Hoodie"}},
+	"top_hoodie_pink": {"slot": "top", "price_c": 700, "color": Color("ff8fb1"), "hood": true, "name": {"id": "Hoodie Pink", "en": "Pink Hoodie"}},
 	"top_hoodie_gold": {"slot": "top", "price_d": 120, "color": Color("ffc83d"), "hood": true, "premium": true, "name": {"id": "Hoodie Sigma Emas", "en": "Golden Sigma Hoodie"}},
 	# ITK expo 2026 limited: only a booth gift code (Settings > Kode Hadiah) unlocks it. Never sold; cosmetic only.
 	"top_itk_pdh": {"slot": "top", "limited": true, "color": Color("1b2440"), "name": {"id": "Seragam PDH ITK (Limited)", "en": "ITK PDH Uniform (Limited)"}},

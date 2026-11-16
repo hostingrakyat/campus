@@ -53,6 +53,10 @@ func _ready() -> void:
 		var s: Dictionary = Game.s
 		v.add_child(Kit.button(Loc.T("Lanjutkan · %s, Semester %d" % [s.name, s.sem], "Continue · %s, Semester %d" % [s.name, s.sem]), Kit.GREEN, func(): main.resume(), 28))
 	v.add_child(Kit.button(Loc.T("Mulai Kuliah Baru", "Start New College Life"), Kit.BLUE, _new_run, 28))
+	var slots := Kit.button(Loc.T("Slot Simpanan", "Save Slots"), Color("3c6e71"), func(): main.open_modal(SaveSlotsPopup.new(main)), 24)
+	slots.name = "SaveSlots"
+	Kit.set_icon(slots, "save", 26)
+	v.add_child(slots)
 	var row := Kit.hbox(12)
 	v.add_child(row)
 	for b in [
@@ -80,17 +84,14 @@ func _refresh_diamonds() -> void:
 	_diamonds.find_child("Amount", true, false).text = Kit.fmt(Meta.diamonds)
 
 
+## New run: the current slot if it is empty, else the first empty slot, else ask which slot to overwrite.
 func _new_run() -> void:
-	if Game.has_run():
-		var box := Kit.panel(Kit.PAPER, 30, 26)
-		box.custom_minimum_size = Vector2(600, 0)
-		var v := Kit.vbox(16)
-		box.add_child(v)
-		v.add_child(Kit.dual(Loc.T("Mulai baru? Progres kuliah yang sekarang akan hilang.", "Start over? Your current run will be lost."), 26, Kit.INK, HORIZONTAL_ALIGNMENT_CENTER, true))
-		v.add_child(Kit.button(Loc.T("Ya, mulai baru", "Yes, start over"), Kit.RED, func():
-			Game.clear_run()
-			main.goto("create")))
-		v.add_child(Kit.button(Loc.T("Batal", "Cancel"), Color("8a8398"), func(): main.close_top_modal()))
-		main.open_modal(box)
-	else:
+	if not Game.has_run():
 		main.goto("create")
+		return
+	var free := Game.free_slot()
+	if free > 0:
+		Game.use_slot(free)
+		main.goto("create")
+	else:
+		main.open_modal(SaveSlotsPopup.new(main, "new"))

@@ -152,8 +152,8 @@ func check_character() -> void:
 func _backup_meta() -> void:
 	if FileAccess.file_exists(Meta.PATH):
 		_backup = FileAccess.get_file_as_string(Meta.PATH)
-	if FileAccess.file_exists(Game.SAVE_PATH):
-		_run_backup = FileAccess.get_file_as_string(Game.SAVE_PATH)
+	if FileAccess.file_exists(Game.save_path()):
+		_run_backup = FileAccess.get_file_as_string(Game.save_path())
 
 
 func _restore_meta() -> void:
@@ -165,9 +165,9 @@ func _restore_meta() -> void:
 		f.close()
 	Meta.load_meta()
 	if _run_backup == null:
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(Game.SAVE_PATH))
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(Game.save_path()))
 	else:
-		var g := FileAccess.open(Game.SAVE_PATH, FileAccess.WRITE)
+		var g := FileAccess.open(Game.save_path(), FileAccess.WRITE)
 		g.store_string(_run_backup)
 		g.close()
 

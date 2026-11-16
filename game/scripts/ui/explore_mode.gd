@@ -13,6 +13,7 @@ var _act_label: Label
 var _prompt: PanelContainer
 var _prompt_lbl: DualLabel
 var _quest: Label
+var _title: HBoxContainer
 var _closing := false
 
 
@@ -36,7 +37,8 @@ func _ready() -> void:
 	bar.add_child(row)
 	var col := Kit.vbox(0)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_child(Kit.icon_label("compass", Loc.main(Loc.T("Jelajah Kampus", "Explore Campus")), 28, Kit.INK, Kit.font_display))
+	_title = Kit.icon_label("compass", Loc.main(Areas.area_name(ex.area)), 28, Kit.INK, Kit.font_display)
+	col.add_child(_title)
 	var qrow := Kit.hbox(6)
 	qrow.add_child(Kit.icon_rect("map-pin", 20, Kit.ORANGE))
 	_quest = Kit.label("", 19, Kit.INK_SOFT, Kit.font_bold, HORIZONTAL_ALIGNMENT_LEFT, true)
@@ -95,6 +97,7 @@ func _ready() -> void:
 
 	ex.near_changed.connect(_on_near)
 	ex.acted.connect(_on_acted)
+	ex.area_changed.connect(_on_area)
 	ex.begin()
 	_update_quest()
 	Fx.slide_in(bar, Vector2(0, -80), 0.0, 0.35)
@@ -103,12 +106,18 @@ func _ready() -> void:
 		Meta.settings["hint_explore"] = true
 		Meta.save_meta()
 		main.toast(Loc.T("Geser di kiri layar buat jalan, tombol A buat interaksi. Cari koin & diamond!", "Drag on the left to walk, A to interact. Find coins & the diamond!"), Kit.BLUE, 4.0)
+	elif not Meta.settings.get("hint_areas", false):
+		Meta.settings["hint_areas"] = true
+		Meta.save_meta()
+		main.toast(Loc.T("BARU: ujung jalan raya nyambung ke Pantai & Pasar Kota!", "NEW: the main road now leads to the Beach & City Market!"), Kit.ORANGE, 4.0)
 
 
 func _exit_tree() -> void:
 	if ex and ex.near_changed.is_connected(_on_near):
 		ex.near_changed.disconnect(_on_near)
 		ex.acted.disconnect(_on_acted)
+	if ex and ex.area_changed.is_connected(_on_area):
+		ex.area_changed.disconnect(_on_area)
 
 
 func _process(_d: float) -> void:
@@ -208,6 +217,14 @@ func _on_acted(it: Dictionary, out: Dictionary) -> void:
 	if not line.is_empty() and it.get("kind", "") != "npc":
 		main.toast(line, Kit.INK, 2.6)
 	_update_quest()
+
+
+func _on_area(area_id: String) -> void:
+	for c in _title.get_children():
+		if c is Label:
+			(c as Label).text = Loc.main(Areas.area_name(area_id))
+	main.toast(Areas.area_name(area_id), Kit.BLUE, 2.0)
+	Audio.play("whoosh", -6.0)
 
 
 func _update_quest() -> void:

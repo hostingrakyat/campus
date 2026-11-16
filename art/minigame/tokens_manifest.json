@@ -1,0 +1,226 @@
+[
+ {
+  "key": "key_point",
+  "good": true,
+  "text_id": "Poin penting!",
+  "text_en": "Key point!",
+  "picture": "a glowing star sticky note"
+ },
+ {
+  "key": "formula",
+  "good": true,
+  "text_id": "Rumus",
+  "text_en": "Formula",
+  "picture": "a notebook page with a math formula squiggle (no readable symbols needed)"
+ },
+ {
+  "key": "on_the_final",
+  "good": true,
+  "text_id": "Bakal keluar UAS",
+  "text_en": "On the final",
+  "picture": "an exam paper with a red circle mark"
+ },
+ {
+  "key": "drowsy",
+  "good": false,
+  "text_id": "Ngantuk",
+  "text_en": "Drowsy",
+  "picture": "a yawning sleepy face with Z's"
+ },
+ {
+  "key": "group_chat",
+  "good": false,
+  "text_id": "Notif grup",
+  "text_en": "Group chat",
+  "picture": "a phone with stacked chat bubbles and a red badge"
+ },
+ {
+  "key": "definition",
+  "good": true,
+  "text_id": "Definisi",
+  "text_en": "Definition",
+  "picture": "an open textbook with a highlighter"
+ },
+ {
+  "key": "practice_q",
+  "good": true,
+  "text_id": "Contoh soal",
+  "text_en": "Practice Q",
+  "picture": "a worksheet with a pencil"
+ },
+ {
+  "key": "short_video",
+  "good": false,
+  "text_id": "Video Pendek",
+  "text_en": "Short Video",
+  "picture": "a phone playing a short vertical video with a heart and play icon (no brand logos)"
+ },
+ {
+  "key": "flash_sale",
+  "good": false,
+  "text_id": "Flash sale",
+  "text_en": "Flash sale",
+  "picture": "a shopping bag with a lightning bolt price tag"
+ },
+ {
+  "key": "sheep",
+  "good": true,
+  "text_id": "Domba",
+  "text_en": "Sheep",
+  "picture": "a fluffy cartoon sheep jumping"
+ },
+ {
+  "key": "pillow",
+  "good": true,
+  "text_id": "Bantal",
+  "text_en": "Pillow",
+  "picture": "a soft puffy pillow"
+ },
+ {
+  "key": "alarm",
+  "good": false,
+  "text_id": "Alarm",
+  "text_en": "Alarm",
+  "picture": "a ringing red alarm clock"
+ },
+ {
+  "key": "lecturer_dm",
+  "good": false,
+  "text_id": "Notif dosen",
+  "text_en": "Lecturer DM",
+  "picture": "a phone with an angry chat notification bubble"
+ },
+ {
+  "key": "funny_meme",
+  "good": true,
+  "text_id": "Meme lucu",
+  "text_en": "Funny meme",
+  "picture": "a laughing face emoji-like doodle on a phone"
+ },
+ {
+  "key": "cat_video",
+  "good": true,
+  "text_id": "Video kucing",
+  "text_en": "Cat video",
+  "picture": "a cute cat on a phone screen"
+ },
+ {
+  "key": "where_are_you",
+  "good": false,
+  "text_id": "\"Kamu di mana?\"",
+  "text_en": "\"Where are you?\"",
+  "picture": "a phone with a worried chat bubble with a question mark"
+ },
+ {
+  "key": "attendance_open",
+  "good": false,
+  "text_id": "Absen dibuka",
+  "text_en": "Attendance open",
+  "picture": "a clipboard attendance sheet with a ticking clock"
+ },
+ {
+  "key": "fritter",
+  "good": true,
+  "text_id": "Gorengan",
+  "text_en": "Fritter",
+  "picture": "golden Indonesian fried snacks (gorengan) on paper"
+ },
+ {
+  "key": "iced_tea",
+  "good": true,
+  "text_id": "Es teh",
+  "text_en": "Iced tea",
+  "picture": "a plastic cup of Indonesian iced tea with ice cubes and a straw"
+ },
+ {
+  "key": "fun_story",
+  "good": true,
+  "text_id": "Cerita seru",
+  "text_en": "Fun story",
+  "picture": "two speech bubbles with sparkles"
+ },
+ {
+  "key": "bill",
+  "good": false,
+  "text_id": "Bon",
+  "text_en": "Bill",
+  "picture": "a long restaurant bill receipt"
+ },
+ {
+  "key": "debt_call",
+  "good": false,
+  "text_id": "Ditagih",
+  "text_en": "Debt call",
+  "picture": "a phone ringing with a money symbol"
+ },
+ {
+  "key": "scan",
+  "good": true,
+  "text_id": "Scan!",
+  "text_en": "Scan!",
+  "picture": "a red barcode scanner beam over a box"
+ },
+ {
+  "key": "item",
+  "good": true,
+  "text_id": "Barang",
+  "text_en": "Item",
+  "picture": "a grocery item box"
+ },
+ {
+  "key": "receipt",
+  "good": true,
+  "text_id": "Struk",
+  "text_en": "Receipt",
+  "picture": "a printed shop receipt"
+ },
+ {
+  "key": "damaged",
+  "good": false,
+  "text_id": "Barang rusak",
+  "text_en": "Damaged",
+  "picture": "a dented crushed box with cracks"
+ },
+ {
+  "key": "fake_bill",
+  "good": false,
+  "text_id": "Uang palsu",
+  "text_en": "Fake bill",
+  "picture": "a suspicious banknote with a magnifying glass"
+ },
+ {
+  "key": "prescription",
+  "good": true,
+  "text_id": "Resep",
+  "text_en": "Prescription",
+  "picture": "a doctor's prescription paper with a Rx-style cross (no readable text)"
+ },
+ {
+  "key": "medicine",
+  "good": true,
+  "text_id": "Obat",
+  "text_en": "Medicine",
+  "picture": "a medicine bottle and pills"
+ },
+ {
+  "key": "vitamins",
+  "good": true,
+  "text_id": "Vitamin",
+  "text_en": "Vitamins",
+  "picture": "an orange vitamin bottle with sparkles"
+ },
+ {
+  "key": "expired",
+  "good": false,
+  "text_id": "Kedaluwarsa",
+  "text_en": "Expired",
+  "picture": "a medicine box with a red X stamp and a calendar"
+ },
+ {
+  "key": "wrong_dose",
+  "good": false,
+  "text_id": "Salah dosis",
+  "text_en": "Wrong dose",
+  "picture": "pills spilling with a red warning triangle"
+ }
+]

@@ -1,0 +1,1044 @@
+{
+  "image_gen_calls": 11,
+  "asset_count": 74,
+  "files": [
+    {
+      "file": "game/assets/minigame/tokens/key_point_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/key_point_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/formula_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/formula_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/on_the_final_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/on_the_final_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/drowsy_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/drowsy_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/group_chat_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/group_chat_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/definition_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/definition_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/practice_q_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/practice_q_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/short_video_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/short_video_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/flash_sale_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/flash_sale_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/sheep_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/sheep_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/pillow_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/pillow_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/alarm_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/alarm_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/lecturer_dm_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/lecturer_dm_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/funny_meme_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/funny_meme_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/cat_video_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/cat_video_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/where_are_you_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/where_are_you_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/attendance_open_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/attendance_open_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/fritter_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/fritter_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/iced_tea_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/iced_tea_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/fun_story_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/fun_story_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/bill_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/bill_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/debt_call_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/debt_call_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/scan_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/scan_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/item_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/item_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/receipt_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/receipt_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/damaged_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/damaged_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/fake_bill_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/fake_bill_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/prescription_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/prescription_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/medicine_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/medicine_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/vitamins_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/vitamins_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/expired_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/expired_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/wrong_dose_id.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/tokens/wrong_dose_en.png",
+      "mode": "RGBA",
+      "size": [
+        340,
+        184
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/headers/catch_id.png",
+      "mode": "RGBA",
+      "size": [
+        360,
+        100
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/headers/catch_en.png",
+      "mode": "RGBA",
+      "size": [
+        360,
+        100
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/headers/quiz_id.png",
+      "mode": "RGBA",
+      "size": [
+        360,
+        100
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/headers/quiz_en.png",
+      "mode": "RGBA",
+      "size": [
+        360,
+        100
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/headers/chat_id.png",
+      "mode": "RGBA",
+      "size": [
+        360,
+        100
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/headers/chat_en.png",
+      "mode": "RGBA",
+      "size": [
+        360,
+        100
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/headers/timing_id.png",
+      "mode": "RGBA",
+      "size": [
+        360,
+        100
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/headers/timing_en.png",
+      "mode": "RGBA",
+      "size": [
+        360,
+        100
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/headers/mash_id.png",
+      "mode": "RGBA",
+      "size": [
+        360,
+        100
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "game/assets/minigame/headers/mash_en.png",
+      "mode": "RGBA",
+      "size": [
+        360,
+        100
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "text_review": "All 64 token and 10 header labels visually checked against manifest and requested titles; straight quotation marks regenerated and checked.",
+  "unresolved_images": []
+}

@@ -503,8 +503,10 @@ static func _explore_shot(main: Node, out: String, test: bool) -> void:
 	var p: VinylChar = main.world.player
 	if not test:
 		var spot := OS.get_environment("SHOT_SPOT")
-		p.position = Vector3(5.0, 0, 3.4) if spot == "" else str_to_var("Vector3(%s)" % spot)
-		main.world.follow(9.0, 0.5, true)
+		if OS.get_environment("SHOT_AREA") != "":
+			ex.travel(OS.get_environment("SHOT_AREA"))
+		p.position = (p.position if OS.get_environment("SHOT_AREA") != "" else Vector3(5.0, 0, 3.4)) if spot == "" else str_to_var("Vector3(%s)" % spot)
+		main.world.follow(float(OS.get_environment("SHOT_ZOOM")) if OS.get_environment("SHOT_ZOOM") != "" else 9.0, 0.5, true)
 		em.joy._grab(0, em.joy.home + em.joy.global_position)
 		em.joy._drag(em.joy.home + em.joy.global_position + Vector2(-50, -70))
 		await tree.create_timer(0.25).timeout
@@ -599,10 +601,45 @@ static func _explore_shot(main: Node, out: String, test: bool) -> void:
 	await tree.create_timer(1.0).timeout
 	print("EXPLORETEST goal ok=%s" % goal[0])
 	ok = ok and goal[0]
+	# 6b) Road signs lead to the beach and the city market and back (0.6.0 connected areas).
+	var area_ok := true
+	p.position = Areas.CAMPUS_EXITS[Areas.PANTAI] + Vector3(-0.8, 0, -0.4)
+	for i in 3:
+		await tree.process_frame
+	area_ok = area_ok and ex.near.get("kind", "") == "travel"
+	em._act()
+	for i in 3:
+		await tree.process_frame
+	area_ok = area_ok and ex.area == Areas.PANTAI and Areas.area_at(p.position) == Areas.PANTAI
+	var clamped: Vector3 = ex._collide(Areas.AREAS[Areas.PANTAI].origin + Vector3(0, 0, -20), Explorer.RADIUS)
+	area_ok = area_ok and Areas.bounds(Areas.PANTAI).has_point(Vector2(clamped.x, clamped.z))
+	Game.s.coins = maxi(int(Game.s.coins), 100)
+	var kelapa: Array = ex.items.filter(func(it): return it.kind == "kelapa")
+	p.position = kelapa[0].pos
+	for i in 3:
+		await tree.process_frame
+	var k0: int = Game.s.coins
+	em._act()
+	var k1: int = Game.s.coins
+	em._act()
+	area_ok = area_ok and k1 == k0 - 12 and Game.s.coins == k1
+	var back: Array = ex.items.filter(func(it): return it.get("id", "") == "back_pantai")
+	p.position = back[0].pos
+	for i in 3:
+		await tree.process_frame
+	em._act()
+	for i in 3:
+		await tree.process_frame
+	area_ok = area_ok and ex.area == Areas.KAMPUS and Areas.area_at(p.position) == Areas.KAMPUS
+	ex.travel(Areas.PASAR)
+	area_ok = area_ok and ex.area == Areas.PASAR and Areas.area_at(p.position) == Areas.PASAR
+	area_ok = area_ok and ex.items.any(func(it): return it.get("id", "") == "door_thrift")
+	print("EXPLORETEST areas ok=%s" % area_ok)
+	ok = ok and area_ok
 	# 7) Done returns to the planner.
 	em.close()
 	await tree.create_timer(1.0).timeout
-	var back_ok: bool = hud._explore == null and not hud.running
+	var back_ok: bool = hud._explore == null and not hud.running and ex.area == Areas.KAMPUS and Areas.area_at(p.position) == Areas.KAMPUS
 	print("EXPLORETEST back ok=%s" % back_ok)
 	ok = ok and back_ok
 	print("EXPLORETEST %s" % ("PASS" if ok else "FAIL"))
