@@ -13,6 +13,7 @@ var _modals: Array = []
 
 func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
+	Tutorial.host = self
 	get_tree().set_quit_on_go_back(false)
 	world = CampusWorld.new()
 	add_child(world)

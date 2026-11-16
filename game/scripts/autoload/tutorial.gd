@@ -11,7 +11,7 @@ const STEPS := [
 		"text": {"id": "Selamat datang! Ketuk Mulai Kuliah Baru buat bikin mahasiswamu.", "en": "Welcome! Tap Start New College Life to create your student."}},
 	{"id": "slot", "screen": "week", "target": "slot_row_0", "events": ["slot_opened"],
 		"text": {"id": "Ini rencana mingguanmu. Ketuk slot Pagi buat ganti kegiatan.", "en": "This is your weekly plan. Tap the Morning slot to change the activity."}},
-	{"id": "pick", "screen": "week", "target": "picker_option_0", "events": ["activity_picked"],
+	{"id": "pick", "screen": "week", "target": "picker_option_0", "events": ["activity_picked"], "in_modal": true,
 		"text": {"id": "Pilih kegiatan. Liat efeknya ke Energi, Mental dan Sosial.", "en": "Pick an activity. Check how it changes Energy, Mental and Social."}},
 	{"id": "go", "screen": "week", "target": "go_btn", "events": ["week_started"],
 		"text": {"id": "Sip! Ketuk Jalani Minggu Ini.", "en": "Nice! Tap Live This Week."}},
@@ -26,6 +26,8 @@ const STEPS := [
 ]
 
 var step := -1
+## The app root (main.gd) sets itself here so the overlay waits while a popup is open.
+var host: Node = null
 ## Screenshot/autoplay runs (--shot=...) keep the overlay off unless the shot is the tutorial itself.
 var disabled := false
 var screen := ""
@@ -43,8 +45,6 @@ func _ready() -> void:
 			disabled = true
 	layer = 60
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_build()
-	_hide_all()
 
 
 func is_done() -> bool:
@@ -130,7 +130,7 @@ func _build() -> void:
 	_arrow = Label.new()
 	_arrow.text = "v"
 	_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_arrow.add_theme_font_override("font", Kit.font_display)
+	_arrow.add_theme_font_override("font", load("res://assets/fonts/Fredoka.ttf"))
 	_arrow.add_theme_font_size_override("font_size", 72)
 	_arrow.add_theme_color_override("font_color", Color("ffc83d"))
 	_arrow.add_theme_color_override("font_outline_color", Kit.INK)
@@ -154,6 +154,16 @@ func _build() -> void:
 	row.add_child(skip_btn)
 
 
+## Built on first use: the theme fonts (Kit) only exist once the UI has started.
+func _ensure_built() -> void:
+	if _bubble == null:
+		_build()
+
+
+func _blocked() -> bool:
+	return host != null and host.has_method("has_modal") and host.has_modal() and not STEPS[step].get("in_modal", false)
+
+
 func _hide_all() -> void:
 	if _bubble:
 		_bubble.visible = false
@@ -163,6 +173,10 @@ func _hide_all() -> void:
 
 func _refresh() -> void:
 	if not active() or STEPS[step].screen != screen:
+		_hide_all()
+		return
+	_ensure_built()
+	if _blocked():
 		_hide_all()
 		return
 	_bubble.visible = true
@@ -183,7 +197,12 @@ func _target() -> Control:
 
 func _process(delta: float) -> void:
 	_t += delta
-	if not active() or not _bubble.visible:
+	if not active() or _bubble == null:
+		return
+	var want: bool = STEPS[step].screen == screen and not _blocked()
+	if want != _bubble.visible:
+		_refresh()
+	if not _bubble.visible:
 		return
 	var c := _target()
 	_ring.visible = c != null

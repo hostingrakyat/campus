@@ -9,6 +9,7 @@ signal gift_received(diamonds: int, title: Dictionary)
 ## Must equal version/code in export_presets.cfg (tests/services_test checks it): the push version topic.
 const VERSION_CODE := 12
 const CONFIG_PATH := "res://config/mobile_services.json"
+const ROOT_CERT := "res://config/isrg_root_x1.pem"
 const MAX_GIFT_DIAMONDS := 100
 ## Local reminders after the player leaves: id, delay, title, body.
 const REMINDERS := [
@@ -31,6 +32,7 @@ func _ready() -> void:
 		_plugin.connect("service_event", _on_event)
 	Loc.mode_changed.connect(_on_lang_changed)
 	cancel_reminders()
+	print("[Services] config=%s plugin=%s" % [not config.is_empty(), _plugin != null])
 
 
 func available() -> bool:
@@ -105,13 +107,27 @@ func fetch_gifts() -> void:
 	var url := String(config.get("gifts_url", ""))
 	if url == "" or OS.has_feature("editor") and not OS.has_environment("MS_FETCH_GIFTS"):
 		return
+	_fetch(url, false)
+
+
+## Some Android CA stores reject the site's newer Let's Encrypt chain; on a TLS failure the request is
+## retried trusting only the bundled ISRG Root X1 (public certificate, config/isrg_root_x1.pem).
+func _fetch(url: String, pinned: bool) -> void:
 	var http := HTTPRequest.new()
 	http.timeout = 10.0
 	add_child(http)
+	if pinned:
+		var cert := X509Certificate.new()
+		if cert.load(ROOT_CERT) != OK:
+			http.queue_free()
+			return
+		http.set_tls_options(TLSOptions.client(cert))
 	http.request_completed.connect(func(result: int, code: int, _h: PackedStringArray, body: PackedByteArray):
 		http.queue_free()
 		if result == HTTPRequest.RESULT_SUCCESS and code == 200:
-			claim_gifts(body.get_string_from_utf8(), Time.get_date_string_from_system()))
+			claim_gifts(body.get_string_from_utf8(), Time.get_date_string_from_system())
+		elif result == HTTPRequest.RESULT_TLS_HANDSHAKE_ERROR and not pinned:
+			_fetch(url, true))
 	if http.request(url) != OK:
 		http.queue_free()
 
@@ -138,6 +154,7 @@ func claim_gifts(text: String, today: String) -> int:
 		gift_received.emit(dia, title)
 	Meta.settings["gifts_claimed"] = claimed
 	Meta.save_meta()
+	print("[Services] gifts checked, +%d Diamond" % total)
 	return total
 
 
@@ -216,3 +233,5 @@ func _on_event(json: String) -> void:
 		return
 	if d.get("kind", "") == "update_ready":
 		update_ready.emit()
+	elif d.get("kind", "") == "push":
+		print("[Services] push topic=%s ok=%s" % [d.get("topic", ""), d.get("ok", false)])
