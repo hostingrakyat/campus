@@ -34,6 +34,7 @@ Ads="*res://scripts/autoload/ads.gd"
 Iap="*res://scripts/autoload/iap.gd"
 Audio="*res://scripts/autoload/audio.gd"
 Services="*res://scripts/autoload/services.gd"
+Leaderboard="*res://scripts/autoload/leaderboard.gd"
 Tutorial="*res://scripts/autoload/tutorial.gd"
 
 [display]

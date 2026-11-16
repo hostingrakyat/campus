@@ -137,6 +137,48 @@ public final class MahasigmaServices extends GodotPlugin {
         }).start();
     }
 
+    /** JSON GET/POST for the hostingrakyat.co.id leaderboard; replies with event "http" carrying the tag.
+     *  Error bodies (4xx JSON) are returned too. code 0 = network failure. */
+    @UsedByGodot public void httpRequest(String tag, String method, String url, String payload) {
+        new Thread(() -> {
+            int code = 0;
+            String body = "";
+            java.net.HttpURLConnection conn = null;
+            try {
+                conn = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                conn.setConnectTimeout(10000);
+                conn.setReadTimeout(10000);
+                conn.setRequestMethod("POST".equals(method) ? "POST" : "GET");
+                conn.setRequestProperty("Cache-Control", "no-cache");
+                conn.setRequestProperty("User-Agent", "Mahasigma-Android");
+                if ("POST".equals(method)) {
+                    byte[] data = payload.getBytes("UTF-8");
+                    conn.setDoOutput(true);
+                    conn.setRequestProperty("Content-Type", "application/json");
+                    conn.setFixedLengthStreamingMode(data.length);
+                    java.io.OutputStream os = conn.getOutputStream();
+                    os.write(data);
+                    os.close();
+                }
+                code = conn.getResponseCode();
+                java.io.InputStream in = code >= 400 ? conn.getErrorStream() : conn.getInputStream();
+                if (in != null) {
+                    java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                    byte[] buf = new byte[4096];
+                    int n;
+                    while ((n = in.read(buf)) > 0 && out.size() < 131072) out.write(buf, 0, n);
+                    in.close();
+                    body = out.toString("UTF-8");
+                }
+            } catch (Exception error) {
+                code = 0;
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+            event("http", "tag", tag, "code", code, "body", body);
+        }).start();
+    }
+
     // --- Share -------------------------------------------------------------------------------
 
     /** Android share sheet with a PNG from the game's files dir (Godot's FileProvider) and a message. */

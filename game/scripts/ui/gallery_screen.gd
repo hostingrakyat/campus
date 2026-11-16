@@ -21,8 +21,9 @@ func _ready() -> void:
 	main.world.focus(Vector3(0, 0, 2), 22.0, true)
 	var top := top_bar()
 	top.add_child(Kit.button(Loc.T("< Kembali", "< Back"), Color("8a8398"), func(): main.goto("title"), 20))
-	if Services.has_leaderboards():
-		var lb := Kit.button(Loc.T("Leaderboard", "Leaderboard"), Kit.GOLD, func(): Services.show_leaderboard(), 20)
+	if Leaderboard.enabled():
+		var lb := Kit.button(Loc.T("Leaderboard", "Leaderboard"), Kit.GOLD, func(): main.open_modal(LeaderboardPopup.new(main)), 20)
+		lb.name = "LeaderboardButton"
 		Kit.set_icon(lb, "trophy", 20)
 		top.add_child(lb)
 	var pg := page(0.1)

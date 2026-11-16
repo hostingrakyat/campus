@@ -1,7 +1,7 @@
 extends Node
 ## Player-retention + social services (owner rules 2026-11-16): FCM topics, local comeback reminders, server
-## gifts (hostingrakyat.co.id/mahasigma/gifts.json), Google Play's rating popup and in-app updates, the share
-## sheet and Play Games leaderboards. Talks to the MahasigmaServices Android plugin; on desktop it is a no-op.
+## gifts (hostingrakyat.co.id/mahasigma/gifts.json), Google Play's rating popup and in-app updates and the share
+## sheet. The leaderboard runs on our own server (autoload Leaderboard), not Play Games. Talks to the MahasigmaServices Android plugin; on desktop it is a no-op.
 
 signal update_ready
 signal gift_received(diamonds: int, title: Dictionary)
@@ -190,7 +190,7 @@ func complete_update() -> void:
 		_plugin.completeUpdate()
 
 
-# --- Share & leaderboards ------------------------------------------------------------------
+# --- Share ------------------------------------------------------------------
 
 func store_url() -> String:
 	return String(config.get("store_url", "https://play.google.com/store/apps/details?id=com.hostingrakyat.mahasigma"))
@@ -210,25 +210,6 @@ func share_text(text: String) -> void:
 		_plugin.shareImage("", text)
 	else:
 		DisplayServer.clipboard_set(text)
-
-
-func leaderboard_id(key: String) -> String:
-	var boards: Variant = config.get("leaderboards", {})
-	return String(boards.get(key, "")) if boards is Dictionary else ""
-
-
-func has_leaderboards() -> bool:
-	return _plugin != null and _plugin.hasLeaderboards() and leaderboard_id("ipk") != ""
-
-
-func submit_score(key: String, value: int) -> void:
-	if has_leaderboards() and leaderboard_id(key) != "":
-		_plugin.submitScore(leaderboard_id(key), value)
-
-
-func show_leaderboard(key: String = "") -> void:
-	if has_leaderboards():
-		_plugin.showLeaderboard(leaderboard_id(key) if key != "" else "")
 
 
 func _on_event(json: String) -> void:

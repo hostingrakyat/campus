@@ -76,6 +76,31 @@ static func run(main: Node, shot: String, out: String) -> void:
 		"invite":
 			main.goto("title")
 			main.open_modal(InvitePopup.new(main))
+		"lb_card":
+			main.goto("title")
+			var mc := ModalCard.new(main, Loc.T("Kartu skor", "Score card"), 660, true, "compact")
+			Meta.settings.erase("lb_profile")
+			mc.body.add_child(LeaderboardResult.new(main, 5450))
+			var ranked := LeaderboardResult.new(main, 4850)
+			mc.body.add_child(ranked)
+			main.open_modal(mc)
+			await main.get_tree().process_frame
+			Meta.settings["lb_profile"] = {"install_id": "0".repeat(32), "nickname": "Ayu Sigma", "country": "ID"}
+			ranked.on_submitted({"ok": true, "code": 200, "data": {"all": {"rank": 12, "score": 5450}, "week": {"rank": 3, "score": 4850}, "country": {"rank": 7, "score": 5450}}})
+		"leaderboard", "lb_profile":
+			Leaderboard.transport = func(_m: String, _u: String, _b: String, done: Callable):
+				done.call(200, {"ok": true, "data": {"period": "all", "me": {"rank": 4, "score": 4850}, "rows": [
+					{"rank": 1, "nickname": "Tari Cumlaude", "country": "ID", "score": 5620, "odd": true, "me": false},
+					{"rank": 2, "nickname": "Rafi-2012", "country": "MY", "score": 5480, "odd": true, "me": false},
+					{"rank": 3, "nickname": "Siti_07", "country": "ID", "score": 5130, "odd": true, "me": false},
+					{"rank": 4, "nickname": "Ayu Sigma", "country": "ID", "score": 4850, "odd": true, "me": true},
+					{"rank": 5, "nickname": "Bang Telat", "country": "SG", "score": 3920, "odd": true, "me": false},
+					{"rank": 6, "nickname": "Kena DO", "country": "ID", "score": 3400, "odd": false, "me": false}]}})
+			Meta.settings["lb_profile"] = {"install_id": "0".repeat(32), "nickname": "Ayu Sigma", "country": "ID"}
+			main.goto("gallery")
+			main.open_modal(LeaderboardPopup.new(main))
+			if shot == "lb_profile":
+				main.open_modal(ProfilePopup.new(main))
 		"tutorial_week":
 			Game.new_run("Ayu", "IF", look)
 			Sim.pay_ukt(Game.s, "parents", rng)

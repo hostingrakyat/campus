@@ -1,0 +1,8 @@
+{
+  "leaderboard_url": "https://hostingrakyat.co.id/api/mahasigma/",
+  "signing_key": "6629d28bc9f3b54fc61f37738a04250b0331cb4c8e2b09bf9d676f0f73125ddf",
+  "timeout_seconds": 10,
+  "top_limit": 50,
+  "nickname_min": 3,
+  "nickname_max": 16
+}

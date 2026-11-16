@@ -1,0 +1,1293 @@
+{
+ "source": "flag-icons 7.6.0 (MIT) 4x3 SVG, names from Unicode CLDR via Babel 2.16",
+ "cell": [
+  64,
+  48
+ ],
+ "columns": 16,
+ "pinned": [
+  "ID",
+  "MY",
+  "SG",
+  "PH",
+  "TH",
+  "VN",
+  "BN",
+  "TL",
+  "US",
+  "JP",
+  "KR",
+  "IN",
+  "AU",
+  "GB",
+  "NL",
+  "SA"
+ ],
+ "countries": [
+  {
+   "code": "AD",
+   "id": "Andorra",
+   "en": "Andorra"
+  },
+  {
+   "code": "AE",
+   "id": "Uni Emirat Arab",
+   "en": "United Arab Emirates"
+  },
+  {
+   "code": "AF",
+   "id": "Afganistan",
+   "en": "Afghanistan"
+  },
+  {
+   "code": "AG",
+   "id": "Antigua dan Barbuda",
+   "en": "Antigua & Barbuda"
+  },
+  {
+   "code": "AI",
+   "id": "Anguilla",
+   "en": "Anguilla"
+  },
+  {
+   "code": "AL",
+   "id": "Albania",
+   "en": "Albania"
+  },
+  {
+   "code": "AM",
+   "id": "Armenia",
+   "en": "Armenia"
+  },
+  {
+   "code": "AO",
+   "id": "Angola",
+   "en": "Angola"
+  },
+  {
+   "code": "AQ",
+   "id": "Antarktika",
+   "en": "Antarctica"
+  },
+  {
+   "code": "AR",
+   "id": "Argentina",
+   "en": "Argentina"
+  },
+  {
+   "code": "AS",
+   "id": "Samoa Amerika",
+   "en": "American Samoa"
+  },
+  {
+   "code": "AT",
+   "id": "Austria",
+   "en": "Austria"
+  },
+  {
+   "code": "AU",
+   "id": "Australia",
+   "en": "Australia"
+  },
+  {
+   "code": "AW",
+   "id": "Aruba",
+   "en": "Aruba"
+  },
+  {
+   "code": "AX",
+   "id": "Kepulauan Aland",
+   "en": "Åland Islands"
+  },
+  {
+   "code": "AZ",
+   "id": "Azerbaijan",
+   "en": "Azerbaijan"
+  },
+  {
+   "code": "BA",
+   "id": "Bosnia dan Herzegovina",
+   "en": "Bosnia & Herzegovina"
+  },
+  {
+   "code": "BB",
+   "id": "Barbados",
+   "en": "Barbados"
+  },
+  {
+   "code": "BD",
+   "id": "Bangladesh",
+   "en": "Bangladesh"
+  },
+  {
+   "code": "BE",
+   "id": "Belgia",
+   "en": "Belgium"
+  },
+  {
+   "code": "BF",
+   "id": "Burkina Faso",
+   "en": "Burkina Faso"
+  },
+  {
+   "code": "BG",
+   "id": "Bulgaria",
+   "en": "Bulgaria"
+  },
+  {
+   "code": "BH",
+   "id": "Bahrain",
+   "en": "Bahrain"
+  },
+  {
+   "code": "BI",
+   "id": "Burundi",
+   "en": "Burundi"
+  },
+  {
+   "code": "BJ",
+   "id": "Benin",
+   "en": "Benin"
+  },
+  {
+   "code": "BL",
+   "id": "Saint Barthélemy",
+   "en": "St. Barthélemy"
+  },
+  {
+   "code": "BM",
+   "id": "Bermuda",
+   "en": "Bermuda"
+  },
+  {
+   "code": "BN",
+   "id": "Brunei",
+   "en": "Brunei"
+  },
+  {
+   "code": "BO",
+   "id": "Bolivia",
+   "en": "Bolivia"
+  },
+  {
+   "code": "BQ",
+   "id": "Belanda Karibia",
+   "en": "Caribbean Netherlands"
+  },
+  {
+   "code": "BR",
+   "id": "Brasil",
+   "en": "Brazil"
+  },
+  {
+   "code": "BS",
+   "id": "Bahama",
+   "en": "Bahamas"
+  },
+  {
+   "code": "BT",
+   "id": "Bhutan",
+   "en": "Bhutan"
+  },
+  {
+   "code": "BV",
+   "id": "Pulau Bouvet",
+   "en": "Bouvet Island"
+  },
+  {
+   "code": "BW",
+   "id": "Botswana",
+   "en": "Botswana"
+  },
+  {
+   "code": "BY",
+   "id": "Belarus",
+   "en": "Belarus"
+  },
+  {
+   "code": "BZ",
+   "id": "Belize",
+   "en": "Belize"
+  },
+  {
+   "code": "CA",
+   "id": "Kanada",
+   "en": "Canada"
+  },
+  {
+   "code": "CC",
+   "id": "Kepulauan Cocos (Keeling)",
+   "en": "Cocos (Keeling) Islands"
+  },
+  {
+   "code": "CD",
+   "id": "Kongo - Kinshasa",
+   "en": "Congo - Kinshasa"
+  },
+  {
+   "code": "CF",
+   "id": "Republik Afrika Tengah",
+   "en": "Central African Republic"
+  },
+  {
+   "code": "CG",
+   "id": "Kongo - Brazzaville",
+   "en": "Congo - Brazzaville"
+  },
+  {
+   "code": "CH",
+   "id": "Swiss",
+   "en": "Switzerland"
+  },
+  {
+   "code": "CI",
+   "id": "Côte d’Ivoire",
+   "en": "Côte d’Ivoire"
+  },
+  {
+   "code": "CK",
+   "id": "Kepulauan Cook",
+   "en": "Cook Islands"
+  },
+  {
+   "code": "CL",
+   "id": "Cile",
+   "en": "Chile"
+  },
+  {
+   "code": "CM",
+   "id": "Kamerun",
+   "en": "Cameroon"
+  },
+  {
+   "code": "CN",
+   "id": "Tiongkok",
+   "en": "China"
+  },
+  {
+   "code": "CO",
+   "id": "Kolombia",
+   "en": "Colombia"
+  },
+  {
+   "code": "CP",
+   "id": "Pulau Clipperton",
+   "en": "Clipperton Island"
+  },
+  {
+   "code": "CR",
+   "id": "Kosta Rika",
+   "en": "Costa Rica"
+  },
+  {
+   "code": "CU",
+   "id": "Kuba",
+   "en": "Cuba"
+  },
+  {
+   "code": "CV",
+   "id": "Tanjung Verde",
+   "en": "Cape Verde"
+  },
+  {
+   "code": "CW",
+   "id": "Curaçao",
+   "en": "Curaçao"
+  },
+  {
+   "code": "CX",
+   "id": "Pulau Natal",
+   "en": "Christmas Island"
+  },
+  {
+   "code": "CY",
+   "id": "Siprus",
+   "en": "Cyprus"
+  },
+  {
+   "code": "CZ",
+   "id": "Ceko",
+   "en": "Czechia"
+  },
+  {
+   "code": "DE",
+   "id": "Jerman",
+   "en": "Germany"
+  },
+  {
+   "code": "DG",
+   "id": "Diego Garcia",
+   "en": "Diego Garcia"
+  },
+  {
+   "code": "DJ",
+   "id": "Jibuti",
+   "en": "Djibouti"
+  },
+  {
+   "code": "DK",
+   "id": "Denmark",
+   "en": "Denmark"
+  },
+  {
+   "code": "DM",
+   "id": "Dominika",
+   "en": "Dominica"
+  },
+  {
+   "code": "DO",
+   "id": "Republik Dominika",
+   "en": "Dominican Republic"
+  },
+  {
+   "code": "DZ",
+   "id": "Aljazair",
+   "en": "Algeria"
+  },
+  {
+   "code": "EC",
+   "id": "Ekuador",
+   "en": "Ecuador"
+  },
+  {
+   "code": "EE",
+   "id": "Estonia",
+   "en": "Estonia"
+  },
+  {
+   "code": "EG",
+   "id": "Mesir",
+   "en": "Egypt"
+  },
+  {
+   "code": "EH",
+   "id": "Sahara Barat",
+   "en": "Western Sahara"
+  },
+  {
+   "code": "ER",
+   "id": "Eritrea",
+   "en": "Eritrea"
+  },
+  {
+   "code": "ES",
+   "id": "Spanyol",
+   "en": "Spain"
+  },
+  {
+   "code": "ET",
+   "id": "Etiopia",
+   "en": "Ethiopia"
+  },
+  {
+   "code": "FI",
+   "id": "Finlandia",
+   "en": "Finland"
+  },
+  {
+   "code": "FJ",
+   "id": "Fiji",
+   "en": "Fiji"
+  },
+  {
+   "code": "FK",
+   "id": "Kepulauan Falkland",
+   "en": "Falkland Islands"
+  },
+  {
+   "code": "FM",
+   "id": "Mikronesia",
+   "en": "Micronesia"
+  },
+  {
+   "code": "FO",
+   "id": "Kepulauan Faroe",
+   "en": "Faroe Islands"
+  },
+  {
+   "code": "FR",
+   "id": "Prancis",
+   "en": "France"
+  },
+  {
+   "code": "GA",
+   "id": "Gabon",
+   "en": "Gabon"
+  },
+  {
+   "code": "GB",
+   "id": "Inggris Raya",
+   "en": "United Kingdom"
+  },
+  {
+   "code": "GD",
+   "id": "Grenada",
+   "en": "Grenada"
+  },
+  {
+   "code": "GE",
+   "id": "Georgia",
+   "en": "Georgia"
+  },
+  {
+   "code": "GF",
+   "id": "Guyana Prancis",
+   "en": "French Guiana"
+  },
+  {
+   "code": "GG",
+   "id": "Guernsey",
+   "en": "Guernsey"
+  },
+  {
+   "code": "GH",
+   "id": "Ghana",
+   "en": "Ghana"
+  },
+  {
+   "code": "GI",
+   "id": "Gibraltar",
+   "en": "Gibraltar"
+  },
+  {
+   "code": "GL",
+   "id": "Greenland",
+   "en": "Greenland"
+  },
+  {
+   "code": "GM",
+   "id": "Gambia",
+   "en": "Gambia"
+  },
+  {
+   "code": "GN",
+   "id": "Guinea",
+   "en": "Guinea"
+  },
+  {
+   "code": "GP",
+   "id": "Guadeloupe",
+   "en": "Guadeloupe"
+  },
+  {
+   "code": "GQ",
+   "id": "Guinea Ekuatorial",
+   "en": "Equatorial Guinea"
+  },
+  {
+   "code": "GR",
+   "id": "Yunani",
+   "en": "Greece"
+  },
+  {
+   "code": "GS",
+   "id": "Georgia Selatan & Kep. Sandwich Selatan",
+   "en": "South Georgia & South Sandwich Islands"
+  },
+  {
+   "code": "GT",
+   "id": "Guatemala",
+   "en": "Guatemala"
+  },
+  {
+   "code": "GU",
+   "id": "Guam",
+   "en": "Guam"
+  },
+  {
+   "code": "GW",
+   "id": "Guinea-Bissau",
+   "en": "Guinea-Bissau"
+  },
+  {
+   "code": "GY",
+   "id": "Guyana",
+   "en": "Guyana"
+  },
+  {
+   "code": "HK",
+   "id": "Hong Kong DAK Tiongkok",
+   "en": "Hong Kong SAR China"
+  },
+  {
+   "code": "HM",
+   "id": "Pulau Heard dan Kepulauan McDonald",
+   "en": "Heard & McDonald Islands"
+  },
+  {
+   "code": "HN",
+   "id": "Honduras",
+   "en": "Honduras"
+  },
+  {
+   "code": "HR",
+   "id": "Kroasia",
+   "en": "Croatia"
+  },
+  {
+   "code": "HT",
+   "id": "Haiti",
+   "en": "Haiti"
+  },
+  {
+   "code": "HU",
+   "id": "Hungaria",
+   "en": "Hungary"
+  },
+  {
+   "code": "IC",
+   "id": "Kepulauan Canaria",
+   "en": "Canary Islands"
+  },
+  {
+   "code": "ID",
+   "id": "Indonesia",
+   "en": "Indonesia"
+  },
+  {
+   "code": "IE",
+   "id": "Irlandia",
+   "en": "Ireland"
+  },
+  {
+   "code": "IL",
+   "id": "Israel",
+   "en": "Israel"
+  },
+  {
+   "code": "IM",
+   "id": "Pulau Man",
+   "en": "Isle of Man"
+  },
+  {
+   "code": "IN",
+   "id": "India",
+   "en": "India"
+  },
+  {
+   "code": "IO",
+   "id": "Wilayah Inggris di Samudra Hindia",
+   "en": "British Indian Ocean Territory"
+  },
+  {
+   "code": "IQ",
+   "id": "Irak",
+   "en": "Iraq"
+  },
+  {
+   "code": "IR",
+   "id": "Iran",
+   "en": "Iran"
+  },
+  {
+   "code": "IS",
+   "id": "Islandia",
+   "en": "Iceland"
+  },
+  {
+   "code": "IT",
+   "id": "Italia",
+   "en": "Italy"
+  },
+  {
+   "code": "JE",
+   "id": "Jersey",
+   "en": "Jersey"
+  },
+  {
+   "code": "JM",
+   "id": "Jamaika",
+   "en": "Jamaica"
+  },
+  {
+   "code": "JO",
+   "id": "Yordania",
+   "en": "Jordan"
+  },
+  {
+   "code": "JP",
+   "id": "Jepang",
+   "en": "Japan"
+  },
+  {
+   "code": "KE",
+   "id": "Kenya",
+   "en": "Kenya"
+  },
+  {
+   "code": "KG",
+   "id": "Kirgizstan",
+   "en": "Kyrgyzstan"
+  },
+  {
+   "code": "KH",
+   "id": "Kamboja",
+   "en": "Cambodia"
+  },
+  {
+   "code": "KI",
+   "id": "Kiribati",
+   "en": "Kiribati"
+  },
+  {
+   "code": "KM",
+   "id": "Komoro",
+   "en": "Comoros"
+  },
+  {
+   "code": "KN",
+   "id": "Saint Kitts dan Nevis",
+   "en": "St. Kitts & Nevis"
+  },
+  {
+   "code": "KP",
+   "id": "Korea Utara",
+   "en": "North Korea"
+  },
+  {
+   "code": "KR",
+   "id": "Korea Selatan",
+   "en": "South Korea"
+  },
+  {
+   "code": "KW",
+   "id": "Kuwait",
+   "en": "Kuwait"
+  },
+  {
+   "code": "KY",
+   "id": "Kepulauan Cayman",
+   "en": "Cayman Islands"
+  },
+  {
+   "code": "KZ",
+   "id": "Kazakhstan",
+   "en": "Kazakhstan"
+  },
+  {
+   "code": "LA",
+   "id": "Laos",
+   "en": "Laos"
+  },
+  {
+   "code": "LB",
+   "id": "Lebanon",
+   "en": "Lebanon"
+  },
+  {
+   "code": "LC",
+   "id": "Saint Lucia",
+   "en": "St. Lucia"
+  },
+  {
+   "code": "LI",
+   "id": "Liechtenstein",
+   "en": "Liechtenstein"
+  },
+  {
+   "code": "LK",
+   "id": "Sri Lanka",
+   "en": "Sri Lanka"
+  },
+  {
+   "code": "LR",
+   "id": "Liberia",
+   "en": "Liberia"
+  },
+  {
+   "code": "LS",
+   "id": "Lesotho",
+   "en": "Lesotho"
+  },
+  {
+   "code": "LT",
+   "id": "Lituania",
+   "en": "Lithuania"
+  },
+  {
+   "code": "LU",
+   "id": "Luksemburg",
+   "en": "Luxembourg"
+  },
+  {
+   "code": "LV",
+   "id": "Latvia",
+   "en": "Latvia"
+  },
+  {
+   "code": "LY",
+   "id": "Libya",
+   "en": "Libya"
+  },
+  {
+   "code": "MA",
+   "id": "Maroko",
+   "en": "Morocco"
+  },
+  {
+   "code": "MC",
+   "id": "Monako",
+   "en": "Monaco"
+  },
+  {
+   "code": "MD",
+   "id": "Moldova",
+   "en": "Moldova"
+  },
+  {
+   "code": "ME",
+   "id": "Montenegro",
+   "en": "Montenegro"
+  },
+  {
+   "code": "MF",
+   "id": "Saint Martin",
+   "en": "St. Martin"
+  },
+  {
+   "code": "MG",
+   "id": "Madagaskar",
+   "en": "Madagascar"
+  },
+  {
+   "code": "MH",
+   "id": "Kepulauan Marshall",
+   "en": "Marshall Islands"
+  },
+  {
+   "code": "MK",
+   "id": "Makedonia Utara",
+   "en": "North Macedonia"
+  },
+  {
+   "code": "ML",
+   "id": "Mali",
+   "en": "Mali"
+  },
+  {
+   "code": "MM",
+   "id": "Myanmar (Burma)",
+   "en": "Myanmar (Burma)"
+  },
+  {
+   "code": "MN",
+   "id": "Mongolia",
+   "en": "Mongolia"
+  },
+  {
+   "code": "MO",
+   "id": "Makau DAK Tiongkok",
+   "en": "Macao SAR China"
+  },
+  {
+   "code": "MP",
+   "id": "Kepulauan Mariana Utara",
+   "en": "Northern Mariana Islands"
+  },
+  {
+   "code": "MQ",
+   "id": "Martinik",
+   "en": "Martinique"
+  },
+  {
+   "code": "MR",
+   "id": "Mauritania",
+   "en": "Mauritania"
+  },
+  {
+   "code": "MS",
+   "id": "Montserrat",
+   "en": "Montserrat"
+  },
+  {
+   "code": "MT",
+   "id": "Malta",
+   "en": "Malta"
+  },
+  {
+   "code": "MU",
+   "id": "Mauritius",
+   "en": "Mauritius"
+  },
+  {
+   "code": "MV",
+   "id": "Maladewa",
+   "en": "Maldives"
+  },
+  {
+   "code": "MW",
+   "id": "Malawi",
+   "en": "Malawi"
+  },
+  {
+   "code": "MX",
+   "id": "Meksiko",
+   "en": "Mexico"
+  },
+  {
+   "code": "MY",
+   "id": "Malaysia",
+   "en": "Malaysia"
+  },
+  {
+   "code": "MZ",
+   "id": "Mozambik",
+   "en": "Mozambique"
+  },
+  {
+   "code": "NA",
+   "id": "Namibia",
+   "en": "Namibia"
+  },
+  {
+   "code": "NC",
+   "id": "Kaledonia Baru",
+   "en": "New Caledonia"
+  },
+  {
+   "code": "NE",
+   "id": "Niger",
+   "en": "Niger"
+  },
+  {
+   "code": "NF",
+   "id": "Kepulauan Norfolk",
+   "en": "Norfolk Island"
+  },
+  {
+   "code": "NG",
+   "id": "Nigeria",
+   "en": "Nigeria"
+  },
+  {
+   "code": "NI",
+   "id": "Nikaragua",
+   "en": "Nicaragua"
+  },
+  {
+   "code": "NL",
+   "id": "Belanda",
+   "en": "Netherlands"
+  },
+  {
+   "code": "NO",
+   "id": "Norwegia",
+   "en": "Norway"
+  },
+  {
+   "code": "NP",
+   "id": "Nepal",
+   "en": "Nepal"
+  },
+  {
+   "code": "NR",
+   "id": "Nauru",
+   "en": "Nauru"
+  },
+  {
+   "code": "NU",
+   "id": "Niue",
+   "en": "Niue"
+  },
+  {
+   "code": "NZ",
+   "id": "Selandia Baru",
+   "en": "New Zealand"
+  },
+  {
+   "code": "OM",
+   "id": "Oman",
+   "en": "Oman"
+  },
+  {
+   "code": "PA",
+   "id": "Panama",
+   "en": "Panama"
+  },
+  {
+   "code": "PE",
+   "id": "Peru",
+   "en": "Peru"
+  },
+  {
+   "code": "PF",
+   "id": "Polinesia Prancis",
+   "en": "French Polynesia"
+  },
+  {
+   "code": "PG",
+   "id": "Papua Nugini",
+   "en": "Papua New Guinea"
+  },
+  {
+   "code": "PH",
+   "id": "Filipina",
+   "en": "Philippines"
+  },
+  {
+   "code": "PK",
+   "id": "Pakistan",
+   "en": "Pakistan"
+  },
+  {
+   "code": "PL",
+   "id": "Polandia",
+   "en": "Poland"
+  },
+  {
+   "code": "PM",
+   "id": "Saint Pierre dan Miquelon",
+   "en": "St. Pierre & Miquelon"
+  },
+  {
+   "code": "PN",
+   "id": "Kepulauan Pitcairn",
+   "en": "Pitcairn Islands"
+  },
+  {
+   "code": "PR",
+   "id": "Puerto Riko",
+   "en": "Puerto Rico"
+  },
+  {
+   "code": "PS",
+   "id": "Wilayah Palestina",
+   "en": "Palestinian Territories"
+  },
+  {
+   "code": "PT",
+   "id": "Portugal",
+   "en": "Portugal"
+  },
+  {
+   "code": "PW",
+   "id": "Palau",
+   "en": "Palau"
+  },
+  {
+   "code": "PY",
+   "id": "Paraguay",
+   "en": "Paraguay"
+  },
+  {
+   "code": "QA",
+   "id": "Qatar",
+   "en": "Qatar"
+  },
+  {
+   "code": "RE",
+   "id": "Réunion",
+   "en": "Réunion"
+  },
+  {
+   "code": "RO",
+   "id": "Rumania",
+   "en": "Romania"
+  },
+  {
+   "code": "RS",
+   "id": "Serbia",
+   "en": "Serbia"
+  },
+  {
+   "code": "RU",
+   "id": "Rusia",
+   "en": "Russia"
+  },
+  {
+   "code": "RW",
+   "id": "Rwanda",
+   "en": "Rwanda"
+  },
+  {
+   "code": "SA",
+   "id": "Arab Saudi",
+   "en": "Saudi Arabia"
+  },
+  {
+   "code": "SB",
+   "id": "Kepulauan Solomon",
+   "en": "Solomon Islands"
+  },
+  {
+   "code": "SC",
+   "id": "Seychelles",
+   "en": "Seychelles"
+  },
+  {
+   "code": "SD",
+   "id": "Sudan",
+   "en": "Sudan"
+  },
+  {
+   "code": "SE",
+   "id": "Swedia",
+   "en": "Sweden"
+  },
+  {
+   "code": "SG",
+   "id": "Singapura",
+   "en": "Singapore"
+  },
+  {
+   "code": "SH",
+   "id": "Saint Helena",
+   "en": "St. Helena"
+  },
+  {
+   "code": "SI",
+   "id": "Slovenia",
+   "en": "Slovenia"
+  },
+  {
+   "code": "SJ",
+   "id": "Kepulauan Svalbard dan Jan Mayen",
+   "en": "Svalbard & Jan Mayen"
+  },
+  {
+   "code": "SK",
+   "id": "Slovakia",
+   "en": "Slovakia"
+  },
+  {
+   "code": "SL",
+   "id": "Sierra Leone",
+   "en": "Sierra Leone"
+  },
+  {
+   "code": "SM",
+   "id": "San Marino",
+   "en": "San Marino"
+  },
+  {
+   "code": "SN",
+   "id": "Senegal",
+   "en": "Senegal"
+  },
+  {
+   "code": "SO",
+   "id": "Somalia",
+   "en": "Somalia"
+  },
+  {
+   "code": "SR",
+   "id": "Suriname",
+   "en": "Suriname"
+  },
+  {
+   "code": "SS",
+   "id": "Sudan Selatan",
+   "en": "South Sudan"
+  },
+  {
+   "code": "ST",
+   "id": "Sao Tome dan Principe",
+   "en": "São Tomé & Príncipe"
+  },
+  {
+   "code": "SV",
+   "id": "El Salvador",
+   "en": "El Salvador"
+  },
+  {
+   "code": "SX",
+   "id": "Sint Maarten",
+   "en": "Sint Maarten"
+  },
+  {
+   "code": "SY",
+   "id": "Suriah",
+   "en": "Syria"
+  },
+  {
+   "code": "SZ",
+   "id": "eSwatini",
+   "en": "Eswatini"
+  },
+  {
+   "code": "TC",
+   "id": "Kepulauan Turks dan Caicos",
+   "en": "Turks & Caicos Islands"
+  },
+  {
+   "code": "TD",
+   "id": "Chad",
+   "en": "Chad"
+  },
+  {
+   "code": "TF",
+   "id": "Wilayah Selatan Prancis",
+   "en": "French Southern Territories"
+  },
+  {
+   "code": "TG",
+   "id": "Togo",
+   "en": "Togo"
+  },
+  {
+   "code": "TH",
+   "id": "Thailand",
+   "en": "Thailand"
+  },
+  {
+   "code": "TJ",
+   "id": "Tajikistan",
+   "en": "Tajikistan"
+  },
+  {
+   "code": "TK",
+   "id": "Tokelau",
+   "en": "Tokelau"
+  },
+  {
+   "code": "TL",
+   "id": "Timor Leste",
+   "en": "Timor-Leste"
+  },
+  {
+   "code": "TM",
+   "id": "Turkmenistan",
+   "en": "Turkmenistan"
+  },
+  {
+   "code": "TN",
+   "id": "Tunisia",
+   "en": "Tunisia"
+  },
+  {
+   "code": "TO",
+   "id": "Tonga",
+   "en": "Tonga"
+  },
+  {
+   "code": "TR",
+   "id": "Turki",
+   "en": "Türkiye"
+  },
+  {
+   "code": "TT",
+   "id": "Trinidad dan Tobago",
+   "en": "Trinidad & Tobago"
+  },
+  {
+   "code": "TV",
+   "id": "Tuvalu",
+   "en": "Tuvalu"
+  },
+  {
+   "code": "TW",
+   "id": "Taiwan",
+   "en": "Taiwan"
+  },
+  {
+   "code": "TZ",
+   "id": "Tanzania",
+   "en": "Tanzania"
+  },
+  {
+   "code": "UA",
+   "id": "Ukraina",
+   "en": "Ukraine"
+  },
+  {
+   "code": "UG",
+   "id": "Uganda",
+   "en": "Uganda"
+  },
+  {
+   "code": "UM",
+   "id": "Kepulauan Terluar AS",
+   "en": "U.S. Outlying Islands"
+  },
+  {
+   "code": "US",
+   "id": "Amerika Serikat",
+   "en": "United States"
+  },
+  {
+   "code": "UY",
+   "id": "Uruguay",
+   "en": "Uruguay"
+  },
+  {
+   "code": "UZ",
+   "id": "Uzbekistan",
+   "en": "Uzbekistan"
+  },
+  {
+   "code": "VA",
+   "id": "Vatikan",
+   "en": "Vatican City"
+  },
+  {
+   "code": "VC",
+   "id": "Saint Vincent dan Grenadine",
+   "en": "St. Vincent & Grenadines"
+  },
+  {
+   "code": "VE",
+   "id": "Venezuela",
+   "en": "Venezuela"
+  },
+  {
+   "code": "VG",
+   "id": "Kepulauan Virgin Britania Raya",
+   "en": "British Virgin Islands"
+  },
+  {
+   "code": "VI",
+   "id": "Kepulauan Virgin Amerika Serikat",
+   "en": "U.S. Virgin Islands"
+  },
+  {
+   "code": "VN",
+   "id": "Vietnam",
+   "en": "Vietnam"
+  },
+  {
+   "code": "VU",
+   "id": "Vanuatu",
+   "en": "Vanuatu"
+  },
+  {
+   "code": "WF",
+   "id": "Kepulauan Wallis dan Futuna",
+   "en": "Wallis & Futuna"
+  },
+  {
+   "code": "WS",
+   "id": "Samoa",
+   "en": "Samoa"
+  },
+  {
+   "code": "XK",
+   "id": "Kosovo",
+   "en": "Kosovo"
+  },
+  {
+   "code": "YE",
+   "id": "Yaman",
+   "en": "Yemen"
+  },
+  {
+   "code": "YT",
+   "id": "Mayotte",
+   "en": "Mayotte"
+  },
+  {
+   "code": "ZA",
+   "id": "Afrika Selatan",
+   "en": "South Africa"
+  },
+  {
+   "code": "ZM",
+   "id": "Zambia",
+   "en": "Zambia"
+  },
+  {
+   "code": "ZW",
+   "id": "Zimbabwe",
+   "en": "Zimbabwe"
+  }
+ ]
+}

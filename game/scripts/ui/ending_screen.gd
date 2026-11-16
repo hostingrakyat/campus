@@ -104,9 +104,10 @@ func _ready() -> void:
 			"My Mahasigma Simulator ending: %s (GPA %.2f). Which one will you get? %s")) % [Loc.main(e.title), Sim.ipk(s), Services.store_url()]), 22, 80)
 	share.name = "ShareEnding"
 	btns.add_child(share)
-	# Happy moment -> Google Play's own rating popup; scores go to the Play Games leaderboards.
-	Services.submit_score("ipk", int(round(Sim.ipk(s) * 100.0)))
-	Services.submit_score("endings", Meta.endings.size())
+	# Skor Sigma goes to our own leaderboard (hostingrakyat.co.id); happy moment -> Google Play's rating popup.
+	var score := Leaderboard.sigma_score(Sim.ipk(s), int(s.sem), id)
+	pg.body.add_child(LeaderboardResult.new(main, score))
+	Leaderboard.record_run(score, int(s.stats.get("weeks", 0)), id, graduated)
 	if graduated:
 		get_tree().create_timer(4.0).timeout.connect(func(): Services.ask_review(true))
 	btns.add_child(Kit.button(Loc.T("Judul", "Title"), Color("8a8398"), func(): main.goto("title"), 22, 80))

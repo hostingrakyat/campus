@@ -2,7 +2,5 @@
   "push_enabled": true,
   "push_prefix": "ms",
   "gifts_url": "https://hostingrakyat.co.id/mahasigma/gifts.json",
-  "store_url": "https://play.google.com/store/apps/details?id=com.hostingrakyat.mahasigma",
-  "games_app_id": "",
-  "leaderboards": {"ipk": "", "endings": ""}
+  "store_url": "https://play.google.com/store/apps/details?id=com.hostingrakyat.mahasigma"
 }
