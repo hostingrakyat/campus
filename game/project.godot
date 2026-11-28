@@ -11,7 +11,8 @@ config_version=5
 [admob]
 
 general/android/app_id="ca-app-pub-7068331789441363~9900844580"
-general/ios/enabled=false
+general/ios/enabled=true
+general/ios/app_id="ca-app-pub-7068331789441363~4041912580"
 
 [application]
 
@@ -63,7 +64,7 @@ pointing/emulate_touch_from_mouse=true
 [mahasigma]
 
 ads/rewarded_unit="ca-app-pub-7068331789441363/1096571115"
-ads/rewarded_unit_ios=""
+ads/rewarded_unit_ios="ca-app-pub-7068331789441363/9999322982"
 iap/simulate_when_unavailable=false
 
 [rendering]

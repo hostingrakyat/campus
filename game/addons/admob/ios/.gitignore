@@ -1,2 +1,5 @@
-# Remove /bin folder line if you want to commit
-/bin
+# Only the core ads plugin is committed (CI builds iOS); mediation adapters stay local.
+/bin/*
+!/bin/ads/
+!/bin/package.gd
+!/bin/package.gd.uid
