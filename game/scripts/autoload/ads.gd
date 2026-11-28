@@ -12,10 +12,22 @@ var _busy := false
 
 
 func _ready() -> void:
-	if OS.get_name() == "Android" and Engine.has_singleton("PoingGodotAdMob"):
+	var unit := _rewarded_unit()
+	if unit != "" and Engine.has_singleton("PoingGodotAdMob"):
 		backend = load(BACKEND).new()
 		add_child(backend)
-		backend.start(str(ProjectSettings.get_setting("mahasigma/ads/rewarded_unit", TEST_REWARDED_UNIT)))
+		backend.start(unit)
+
+
+## Each platform has its own AdMob app and unit (never the Android unit on iOS). iOS stays on in-house
+## ads until mahasigma/ads/rewarded_unit_ios is set.
+func _rewarded_unit() -> String:
+	match OS.get_name():
+		"Android":
+			return str(ProjectSettings.get_setting("mahasigma/ads/rewarded_unit", TEST_REWARDED_UNIT))
+		"iOS":
+			return str(ProjectSettings.get_setting("mahasigma/ads/rewarded_unit_ios", ""))
+	return ""
 
 
 ## "admob" once the SDK is up, otherwise "house".

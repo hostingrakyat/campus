@@ -62,7 +62,7 @@ func buy(product_id: String) -> void:
 	elif _may_simulate():
 		_grant(product_id, "")
 	else:
-		purchase_failed.emit(product_id, "error", {"id": "Pembayaran Google Play belum aktif. Coba lagi nanti.", "en": "Google Play payments aren't active yet. Please try again later."})
+		purchase_failed.emit(product_id, "error", _off_message())
 
 
 func restore() -> void:
@@ -76,11 +76,19 @@ func status_note() -> Dictionary:
 			return {"id": "Pembayaran aman lewat Google Play.", "en": "Payments are handled securely by Google Play."}
 		"simulated":
 			return {"id": "Mode uji: pembelian disimulasikan, tidak ada uang yang ditarik.", "en": "Test mode: purchases are simulated, no money is charged."}
-	return {"id": "Pembayaran Google Play belum aktif di perangkat ini.", "en": "Google Play payments aren't active on this device."}
+	return _off_message()
 
 
+## Simulated purchases only in debug builds and on desktop. Never on a phone release build: iOS has no
+## StoreKit backend yet, and "not Android" used to mean free diamonds there.
 func _may_simulate() -> bool:
-	return OS.is_debug_build() or OS.get_name() != "Android" or bool(ProjectSettings.get_setting("mahasigma/iap/simulate_when_unavailable", false))
+	return OS.is_debug_build() or not OS.has_feature("mobile") or bool(ProjectSettings.get_setting("mahasigma/iap/simulate_when_unavailable", false))
+
+
+func _off_message() -> Dictionary:
+	if OS.get_name() == "iOS":
+		return {"id": "Toko Diamond belum tersedia di iPhone/iPad. Main terus, Diamond tetap bisa dikumpulin dari hadiah harian!", "en": "The Diamond shop isn't available on iPhone/iPad yet. Keep playing: daily rewards still give Diamonds!"}
+	return {"id": "Pembayaran Google Play belum aktif. Coba lagi nanti.", "en": "Google Play payments aren't active yet. Please try again later."}
 
 
 ## Gives the product. Each Play purchase token is honored once, even across restarts.

@@ -60,10 +60,15 @@ func check_versions() -> void:
 	check(codes.size() == 2 and codes.all(func(m): return int(m.get_string(1)) == Services.VERSION_CODE), "every export preset has version code %d" % Services.VERSION_CODE)
 	var filters := RegEx.create_from_string("
 include_filter=\"([^\"]*)\"").search_all(presets)
-	check(filters.size() == 2 and filters.all(func(m): return m.get_string(1).contains("config/*.json") and m.get_string(1).contains("config/*.pem")), "exports include config/*.json and config/*.pem (services config, root cert)")
+	check(filters.size() == 3 and filters.all(func(m): return m.get_string(1).contains("config/*.json") and m.get_string(1).contains("config/*.pem")), "exports include config/*.json and config/*.pem (services config, root cert)")
 	check(not Services.config.is_empty() and bool(Services.config.get("push_enabled", false)), "services config loads and push is on")
 	var ver := String(ProjectSettings.get_setting("application/config/version", ""))
 	check(names.size() == 2 and names.all(func(m): return m.get_string(1) == ver), "export presets carry version name %s" % ver)
+	# iOS preset: build number = version code, short version = version name.
+	var ios_code := RegEx.create_from_string("application/version=\"(\\d+)\"").search(presets)
+	var ios_name := RegEx.create_from_string("application/short_version=\"([^\"]+)\"").search(presets)
+	check(ios_code != null and int(ios_code.get_string(1)) == Services.VERSION_CODE, "iOS preset build number is %d" % Services.VERSION_CODE)
+	check(ios_name != null and ios_name.get_string(1) == ver, "iOS preset short version is %s" % ver)
 
 
 func check_daily() -> void:

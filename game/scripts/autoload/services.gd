@@ -7,7 +7,7 @@ signal update_ready
 signal gift_received(diamonds: int, title: Dictionary)
 
 ## Must equal version/code in export_presets.cfg (tests/services_test checks it): the push version topic.
-const VERSION_CODE := 12
+const VERSION_CODE := 13
 const CONFIG_PATH := "res://config/mobile_services.json"
 const ROOT_CERT := "res://config/isrg_root_x1.pem"
 const MAX_GIFT_DIAMONDS := 100

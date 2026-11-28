@@ -1,0 +1,143 @@
+name: iOS (App Store)
+
+# Exports the Godot project for iOS and builds it on a GitHub macOS runner, so nobody needs a Mac.
+#
+# Without secrets: an unsigned release archive (proves the export and the Xcode build work).
+# With the secrets below it signs and uploads to TestFlight; the certificate and App Store profile are
+# created through the App Store Connect API by codemagic-cli-tools (also no Mac):
+#
+#   APPLE_TEAM_ID                     the 10-character Team ID (developer.apple.com > Membership)
+#   APP_STORE_CONNECT_ISSUER_ID       App Store Connect > Users and Access > Integrations > Keys
+#   APP_STORE_CONNECT_KEY_IDENTIFIER  key id (role: App Manager)
+#   APP_STORE_CONNECT_PRIVATE_KEY     contents of AuthKey_XXXX.p8
+#   CERTIFICATE_PRIVATE_KEY           RSA private key for the distribution certificate (keep the same one)
+
+on:
+  push:
+    branches: [ios-port]
+  workflow_dispatch:
+    inputs:
+      upload_testflight:
+        description: 'Sign and upload to TestFlight (needs the App Store Connect secrets)'
+        type: boolean
+        default: false
+
+env:
+  GODOT_VERSION: '4.7.2'
+  BUNDLE_ID: 'com.hostingrakyat.mahasigma'
+  SCHEME: 'Mahasigma'
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Export + build iOS
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.upload_testflight }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Godot + export templates
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/Library/Application Support/Godot/export_templates/${{ env.GODOT_VERSION }}.stable
+          key: godot-${{ env.GODOT_VERSION }}-macos-ios-templates
+
+      - name: Download Godot + templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          mkdir -p ~/godot
+          curl -fsSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_macos.universal.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          curl -fsSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          dest="$HOME/Library/Application Support/Godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$dest"
+          unzip -q -j /tmp/templates.tpz "templates/ios.zip" "templates/version.txt" -d "$dest"
+          ls -la "$dest"
+
+      - name: Export Xcode project
+        run: |
+          GODOT="$HOME/godot/Godot.app/Contents/MacOS/Godot"
+          "$GODOT" --version
+          if [ "$UPLOAD" = "true" ]; then
+            [ -n "${{ secrets.APPLE_TEAM_ID }}" ] || { echo "::error::APPLE_TEAM_ID secret missing"; exit 1; }
+            sed -i '' "s/^application\/app_store_team_id=.*/application\/app_store_team_id=\"${{ secrets.APPLE_TEAM_ID }}\"/" game/export_presets.cfg
+          fi
+          mkdir -p build/ios
+          "$GODOT" --headless --path game --import || true
+          "$GODOT" --headless --path game --export-release "iOS" ../build/ios/Mahasigma.xcodeproj
+          ls build/ios
+
+      - name: Icons without alpha (App Store rejects transparent icons)
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow
+          python3 - <<'EOF'
+          import glob
+          from PIL import Image
+          for f in glob.glob("build/ios/Mahasigma/Images.xcassets/AppIcon.appiconset/*.png"):
+              im = Image.open(f)
+              if im.mode != "RGB":
+                  bg = Image.new("RGB", im.size, (60, 119, 255))
+                  bg.paste(im.convert("RGBA"), mask=im.convert("RGBA").getchannel("A"))
+                  bg.save(f)
+          print("icons flattened")
+          EOF
+
+      - name: Unsigned archive
+        if: ${{ env.UPLOAD != 'true' }}
+        run: |
+          xcodebuild -project build/ios/Mahasigma.xcodeproj -scheme "$SCHEME" \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -archivePath build/ios/Mahasigma.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            archive | tail -40
+          test -d build/ios/Mahasigma.xcarchive/Products/Applications/Mahasigma.app
+          cd build/ios && zip -qry ../../Mahasigma-unsigned-xcarchive.zip Mahasigma.xcarchive
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ env.UPLOAD != 'true' }}
+        with:
+          name: mahasigma-ios-unsigned
+          path: Mahasigma-unsigned-xcarchive.zip
+          retention-days: 7
+
+      # --- Signed build + TestFlight ---------------------------------------------------------
+
+      - name: Signing files from App Store Connect
+        if: ${{ env.UPLOAD == 'true' }}
+        env:
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.APP_STORE_CONNECT_KEY_IDENTIFIER }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+          CERTIFICATE_PRIVATE_KEY: ${{ secrets.CERTIFICATE_PRIVATE_KEY }}
+        run: |
+          pip3 install --break-system-packages codemagic-cli-tools
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --platform IOS --create
+          keychain add-certificates
+          xcode-project use-profiles --project build/ios/Mahasigma.xcodeproj
+
+      - name: Signed IPA + TestFlight
+        if: ${{ env.UPLOAD == 'true' }}
+        env:
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.APP_STORE_CONNECT_KEY_IDENTIFIER }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: |
+          xcode-project build-ipa --project build/ios/Mahasigma.xcodeproj --scheme "$SCHEME"
+          app-store-connect publish --path "build/ios/*.ipa" --testflight
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ env.UPLOAD == 'true' }}
+        with:
+          name: mahasigma-ipa
+          path: build/ios/*.ipa
+          retention-days: 14
